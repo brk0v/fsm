@@ -12,39 +12,30 @@ type State interface {
 	Key() string
 }
 
-type RestorableState interface {
-	State
-	isRestorableState()
-}
-
 type Close struct{}
 
-func (Close) isState()           {}
-func (Close) isRestorableState() {}
-func (Close) Key() string        { return "close" }
+func (Close) isState()    {}
+func (Close) Key() string { return "close" }
 
 type Open struct{}
 
-func (Open) isState()           {}
-func (Open) isRestorableState() {}
-func (Open) Key() string        { return "open" }
+func (Open) isState()    {}
+func (Open) Key() string { return "open" }
 
 type Read struct{}
 
-func (Read) isState()           {}
-func (Read) isRestorableState() {}
-func (Read) Key() string        { return "read" }
-func (Read) isOpenNext()        {}
+func (Read) isState()    {}
+func (Read) Key() string { return "read" }
+func (Read) isOpenNext() {}
 
 type Write struct{}
 
-func (Write) isState()           {}
-func (Write) isRestorableState() {}
-func (Write) Key() string        { return "write" }
-func (Write) isOpenNext()        {}
+func (Write) isState()    {}
+func (Write) Key() string { return "write" }
+func (Write) isOpenNext() {}
 
 type OpenNext interface {
-	RestorableState
+	State
 	isOpenNext()
 }
 
@@ -68,7 +59,7 @@ func (h Hooks) Validate() error {
 }
 
 type FSM struct {
-	state RestorableState
+	state State
 	hooks Hooks
 }
 
@@ -76,7 +67,7 @@ func CreateFSM(hooks Hooks) (*FSM, error) {
 	return CreateFSMWithState(Open{}, hooks)
 }
 
-func CreateFSMWithState(start RestorableState, hooks Hooks) (*FSM, error) {
+func CreateFSMWithState(start State, hooks Hooks) (*FSM, error) {
 	if err := hooks.Validate(); err != nil {
 		return nil, err
 	}
@@ -86,11 +77,11 @@ func CreateFSMWithState(start RestorableState, hooks Hooks) (*FSM, error) {
 	return &FSM{state: start, hooks: hooks}, nil
 }
 
-func (f *FSM) CurrentState() RestorableState {
+func (f *FSM) CurrentState() State {
 	return f.state
 }
 
-func (f *FSM) Run(ctx context.Context) (RestorableState, error) {
+func (f *FSM) Run(ctx context.Context) (State, error) {
 	for {
 		next, done, err := f.Step(ctx)
 		if err != nil {
@@ -102,7 +93,7 @@ func (f *FSM) Run(ctx context.Context) (RestorableState, error) {
 	}
 }
 
-func (f *FSM) Step(ctx context.Context) (RestorableState, bool, error) {
+func (f *FSM) Step(ctx context.Context) (State, bool, error) {
 	select {
 	case <-ctx.Done():
 		return f.state, false, ctx.Err()
@@ -138,7 +129,7 @@ func (f *FSM) Step(ctx context.Context) (RestorableState, bool, error) {
 	}
 }
 
-func DecodeState(key string) (RestorableState, error) {
+func DecodeState(key string) (State, error) {
 	switch key {
 	case "close":
 		return Close{}, nil
@@ -153,7 +144,7 @@ func DecodeState(key string) (RestorableState, error) {
 	}
 }
 
-func isKnownState(s RestorableState) bool {
+func isKnownState(s State) bool {
 	switch s.(type) {
 	case Close:
 		return true

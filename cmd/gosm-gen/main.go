@@ -206,11 +206,6 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\tKey() string\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("type RestorableState interface {\n")
-	b.WriteString("\tState\n")
-	b.WriteString("\tisRestorableState()\n")
-	b.WriteString("}\n\n")
-
 	for _, st := range m.States {
 		b.WriteString("type ")
 		b.WriteString(st.TypeName)
@@ -218,9 +213,6 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString("func (")
 		b.WriteString(st.TypeName)
 		b.WriteString(") isState() {}\n")
-		b.WriteString("func (")
-		b.WriteString(st.TypeName)
-		b.WriteString(") isRestorableState() {}\n")
 		b.WriteString("func (")
 		b.WriteString(st.TypeName)
 		b.WriteString(") Key() string { return ")
@@ -245,7 +237,7 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString("type ")
 		b.WriteString(u)
 		b.WriteString(" interface {\n")
-		b.WriteString("\tRestorableState\n")
+		b.WriteString("\tState\n")
 		b.WriteString("\tis")
 		b.WriteString(u)
 		b.WriteString("()\n")
@@ -278,7 +270,7 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("}\n\n")
 
 	b.WriteString("type FSM struct {\n")
-	b.WriteString("\tstate RestorableState\n")
+	b.WriteString("\tstate State\n")
 	b.WriteString("\thooks Hooks\n")
 	b.WriteString("}\n\n")
 
@@ -288,7 +280,7 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("{}, hooks)\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func CreateFSMWithState(start RestorableState, hooks Hooks) (*FSM, error) {\n")
+	b.WriteString("func CreateFSMWithState(start State, hooks Hooks) (*FSM, error) {\n")
 	b.WriteString("\tif err := hooks.Validate(); err != nil {\n")
 	b.WriteString("\t\treturn nil, err\n")
 	b.WriteString("\t}\n")
@@ -298,11 +290,11 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\treturn &FSM{state: start, hooks: hooks}, nil\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (f *FSM) CurrentState() RestorableState {\n")
+	b.WriteString("func (f *FSM) CurrentState() State {\n")
 	b.WriteString("\treturn f.state\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (f *FSM) Run(ctx context.Context) (RestorableState, error) {\n")
+	b.WriteString("func (f *FSM) Run(ctx context.Context) (State, error) {\n")
 	b.WriteString("\tfor {\n")
 	b.WriteString("\t\tnext, done, err := f.Step(ctx)\n")
 	b.WriteString("\t\tif err != nil {\n")
@@ -314,7 +306,7 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\t}\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (f *FSM) Step(ctx context.Context) (RestorableState, bool, error) {\n")
+	b.WriteString("func (f *FSM) Step(ctx context.Context) (State, bool, error) {\n")
 	b.WriteString("\tselect {\n")
 	b.WriteString("\tcase <-ctx.Done():\n")
 	b.WriteString("\t\treturn f.state, false, ctx.Err()\n")
@@ -343,7 +335,7 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\t}\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func DecodeState(key string) (RestorableState, error) {\n")
+	b.WriteString("func DecodeState(key string) (State, error) {\n")
 	b.WriteString("\tswitch key {\n")
 	for _, st := range m.States {
 		b.WriteString("\tcase ")
@@ -358,7 +350,7 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\t}\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func isKnownState(s RestorableState) bool {\n")
+	b.WriteString("func isKnownState(s State) bool {\n")
 	b.WriteString("\tswitch s.(type) {\n")
 	for _, st := range m.States {
 		b.WriteString("\tcase ")
