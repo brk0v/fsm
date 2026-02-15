@@ -1,0 +1,78 @@
+initial_state: "browsing"
+
+states: {
+  name: "browsing"
+  next: "browsing"
+  next: "cart"
+}
+
+states: {
+  name: "cart"
+  next: "browsing"
+  next: "cart"
+  next: "checkout"
+}
+
+states: {
+  name: "checkout"
+  next: "cart"
+  next: "verify_inventory"
+}
+
+states: {
+  name: "verify_inventory"
+  next: "cart"
+  next: "verify_inventory"
+  next: "choose_shipping"
+}
+
+states: {
+  name: "choose_shipping"
+  next: "checkout"
+  next: "payment_processing"
+}
+
+states: {
+  name: "payment_processing"
+  next: "checkout"
+  next: "payment_retry"
+  next: "fraud_check"
+}
+
+states: {
+  name: "payment_retry"
+  next: "checkout"
+  next: "payment_processing"
+}
+
+states: {
+  name: "fraud_check"
+  next: "checkout"
+  next: "payment_retry"
+  next: "packaging"
+}
+
+states: {
+  name: "packaging"
+  next: "verify_inventory"
+  next: "shipped"
+}
+
+states: {
+  name: "shipped"
+  next: "delivered"
+  next: "return_processing"
+}
+
+states: {
+  name: "delivered"
+  next: "browsing"
+  next: "return_processing"
+}
+
+states: {
+  name: "return_processing"
+  next: "browsing"
+  next: "return_processing"
+  next: "verify_inventory"
+}

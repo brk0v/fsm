@@ -1,4 +1,4 @@
-package docfsm
+package simple
 
 import (
 	"context"
