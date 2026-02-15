@@ -226,6 +226,20 @@ func generate(m machineModel) ([]byte, error) {
 			b.WriteString(u)
 			b.WriteString("() {}\n")
 		}
+		for _, nk := range st.NextKeys {
+			targetType := m.StatesByKey[nk].TypeName
+			b.WriteString("func (")
+			b.WriteString(st.TypeName)
+			b.WriteString(") To")
+			b.WriteString(targetType)
+			b.WriteString("() ")
+			b.WriteString(targetType)
+			b.WriteString(" {\n")
+			b.WriteString("\treturn ")
+			b.WriteString(targetType)
+			b.WriteString("{}\n")
+			b.WriteString("}\n")
+		}
 		b.WriteString("\n")
 	}
 

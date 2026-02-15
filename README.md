@@ -47,6 +47,20 @@ The generator emits:
 
 - One type per state (`Open`, `Read`, `Write`, `Close`)
 - Typed union interfaces for branches (`OpenNext`)
+- Typed transition helpers on state types (`Open{}.ToRead()`, `Open{}.ToWrite()`, `Read{}.ToClose()`)
 - `Step`/`Run` dispatch with `switch` on concrete state type (similar to `match` over enum variants)
 
 This makes illegal transitions unrepresentable in user hook signatures.
+
+Example:
+
+```go
+hooks := Hooks{
+	OnOpen: func(_ context.Context, s Open) (OpenNext, error) {
+		return s.ToRead(), nil
+	},
+}
+
+next, _ := hooks.OnOpen(context.Background(), Open{})
+_ = next
+```

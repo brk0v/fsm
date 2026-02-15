@@ -7,8 +7,8 @@ import (
 
 func TestRunFromInitial(t *testing.T) {
 	hooks := Hooks{
-		OnOpen: func(context.Context, Open) (OpenNext, error) {
-			return Read{}, nil
+		OnOpen: func(_ context.Context, s Open) (OpenNext, error) {
+			return s.ToRead(), nil
 		},
 		OnRead: func(context.Context, Read) (Close, error) {
 			return Close{}, nil
@@ -34,8 +34,8 @@ func TestRunFromInitial(t *testing.T) {
 
 func TestRestoreFromStorageState(t *testing.T) {
 	hooks := Hooks{
-		OnOpen: func(context.Context, Open) (OpenNext, error) {
-			return Write{}, nil
+		OnOpen: func(_ context.Context, s Open) (OpenNext, error) {
+			return s.ToWrite(), nil
 		},
 		OnRead: func(context.Context, Read) (Close, error) {
 			return Close{}, nil
@@ -61,5 +61,20 @@ func TestRestoreFromStorageState(t *testing.T) {
 	}
 	if _, ok := final.(Close); !ok {
 		t.Fatalf("expected Close, got %T", final)
+	}
+}
+
+func TestStateToMethods(t *testing.T) {
+	if got := (Open{}).ToRead(); got.Key() != "read" {
+		t.Fatalf("expected Open{}.ToRead() key=read, got %q", got.Key())
+	}
+	if got := (Open{}).ToWrite(); got.Key() != "write" {
+		t.Fatalf("expected Open{}.ToWrite() key=write, got %q", got.Key())
+	}
+	if got := (Read{}).ToClose(); got.Key() != "close" {
+		t.Fatalf("expected Read{}.ToClose() key=close, got %q", got.Key())
+	}
+	if got := (Write{}).ToClose(); got.Key() != "close" {
+		t.Fatalf("expected Write{}.ToClose() key=close, got %q", got.Key())
 	}
 }

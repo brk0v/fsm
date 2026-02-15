@@ -21,18 +21,30 @@ type Open struct{}
 
 func (Open) isState()    {}
 func (Open) Key() string { return "open" }
+func (Open) ToRead() Read {
+	return Read{}
+}
+func (Open) ToWrite() Write {
+	return Write{}
+}
 
 type Read struct{}
 
 func (Read) isState()    {}
 func (Read) Key() string { return "read" }
 func (Read) isOpenNext() {}
+func (Read) ToClose() Close {
+	return Close{}
+}
 
 type Write struct{}
 
 func (Write) isState()    {}
 func (Write) Key() string { return "write" }
 func (Write) isOpenNext() {}
+func (Write) ToClose() Close {
+	return Close{}
+}
 
 type OpenNext interface {
 	State
