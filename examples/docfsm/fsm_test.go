@@ -6,19 +6,20 @@ import (
 )
 
 func TestRunFromInitial(t *testing.T) {
-	hooks := Hooks{
-		OnOpen: func(_ context.Context, s Open) (ReadWrite, error) {
+	type Data struct{}
+	hooks := Hooks[Data]{
+		OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
 			return s.ToRead(), nil
 		},
-		OnRead: func(context.Context, Read) (Close, error) {
+		OnRead: func(context.Context, Data, Read) (Close, error) {
 			return Close{}, nil
 		},
-		OnWrite: func(context.Context, Write) (Close, error) {
+		OnWrite: func(context.Context, Data, Write) (Close, error) {
 			return Close{}, nil
 		},
 	}
 
-	fsm, err := CreateFSM(hooks)
+	fsm, err := CreateFSM(Data{}, hooks)
 	if err != nil {
 		t.Fatalf("CreateFSM: %v", err)
 	}
@@ -33,14 +34,15 @@ func TestRunFromInitial(t *testing.T) {
 }
 
 func TestRestoreFromStorageState(t *testing.T) {
-	hooks := Hooks{
-		OnOpen: func(_ context.Context, s Open) (ReadWrite, error) {
+	type Data struct{}
+	hooks := Hooks[Data]{
+		OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
 			return s.ToWrite(), nil
 		},
-		OnRead: func(context.Context, Read) (Close, error) {
+		OnRead: func(context.Context, Data, Read) (Close, error) {
 			return Close{}, nil
 		},
-		OnWrite: func(context.Context, Write) (Close, error) {
+		OnWrite: func(context.Context, Data, Write) (Close, error) {
 			return Close{}, nil
 		},
 	}
@@ -50,7 +52,7 @@ func TestRestoreFromStorageState(t *testing.T) {
 		t.Fatalf("NewState: %v", err)
 	}
 
-	fsm, err := CreateFSMWithState(restored, hooks)
+	fsm, err := CreateFSMWithState(restored, Data{}, hooks)
 	if err != nil {
 		t.Fatalf("CreateFSMWithState: %v", err)
 	}
@@ -61,6 +63,52 @@ func TestRestoreFromStorageState(t *testing.T) {
 	}
 	if _, ok := final.(Close); !ok {
 		t.Fatalf("expected Close, got %T", final)
+	}
+}
+
+type testData struct {
+	Steps int
+	Trace string
+}
+
+func TestDataModifiedOnEveryHookStep(t *testing.T) {
+	data := &testData{}
+	hooks := Hooks[*testData]{
+		OnOpen: func(_ context.Context, d *testData, s Open) (ReadWrite, error) {
+			d.Steps++
+			d.Trace += "open>"
+			return s.ToRead(), nil
+		},
+		OnRead: func(_ context.Context, d *testData, _ Read) (Close, error) {
+			d.Steps++
+			d.Trace += "read>"
+			return Close{}, nil
+		},
+		OnWrite: func(_ context.Context, d *testData, _ Write) (Close, error) {
+			d.Steps++
+			d.Trace += "write>"
+			return Close{}, nil
+		},
+	}
+
+	fsm, err := CreateFSM(data, hooks)
+	if err != nil {
+		t.Fatalf("CreateFSM: %v", err)
+	}
+
+	final, err := fsm.Run(context.Background())
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, ok := final.(Close); !ok {
+		t.Fatalf("expected Close, got %T", final)
+	}
+
+	if data.Steps != 2 {
+		t.Fatalf("expected 2 hook steps, got %d", data.Steps)
+	}
+	if data.Trace != "open>read>" {
+		t.Fatalf("expected trace open>read>, got %q", data.Trace)
 	}
 }
 

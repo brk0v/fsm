@@ -51,13 +51,13 @@ type ReadWrite interface {
 	isReadWrite()
 }
 
-type Hooks struct {
-	OnOpen  func(context.Context, Open) (ReadWrite, error)
-	OnRead  func(context.Context, Read) (Close, error)
-	OnWrite func(context.Context, Write) (Close, error)
+type Hooks[Data any] struct {
+	OnOpen  func(context.Context, Data, Open) (ReadWrite, error)
+	OnRead  func(context.Context, Data, Read) (Close, error)
+	OnWrite func(context.Context, Data, Write) (Close, error)
 }
 
-func (h Hooks) Validate() error {
+func (h Hooks[Data]) Validate() error {
 	if h.OnOpen == nil {
 		return fmt.Errorf("missing hook OnOpen")
 	}
@@ -70,30 +70,31 @@ func (h Hooks) Validate() error {
 	return nil
 }
 
-type FSM struct {
+type FSM[Data any] struct {
 	state state
-	hooks Hooks
+	data  Data
+	hooks Hooks[Data]
 }
 
-func CreateFSM(hooks Hooks) (*FSM, error) {
-	return CreateFSMWithState(Open{}, hooks)
+func CreateFSM[Data any](data Data, hooks Hooks[Data]) (*FSM[Data], error) {
+	return CreateFSMWithState(Open{}, data, hooks)
 }
 
-func CreateFSMWithState(start state, hooks Hooks) (*FSM, error) {
+func CreateFSMWithState[Data any](start state, data Data, hooks Hooks[Data]) (*FSM[Data], error) {
 	if err := hooks.Validate(); err != nil {
 		return nil, err
 	}
 	if !isKnownState(start) {
 		return nil, fmt.Errorf("unknown start state key %q", start.Key())
 	}
-	return &FSM{state: start, hooks: hooks}, nil
+	return &FSM[Data]{state: start, data: data, hooks: hooks}, nil
 }
 
-func (f *FSM) CurrentState() state {
+func (f *FSM[Data]) CurrentState() state {
 	return f.state
 }
 
-func (f *FSM) Run(ctx context.Context) (state, error) {
+func (f *FSM[Data]) Run(ctx context.Context) (state, error) {
 	for {
 		next, done, err := f.Step(ctx)
 		if err != nil {
@@ -105,7 +106,7 @@ func (f *FSM) Run(ctx context.Context) (state, error) {
 	}
 }
 
-func (f *FSM) Step(ctx context.Context) (state, bool, error) {
+func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 	select {
 	case <-ctx.Done():
 		return f.state, false, ctx.Err()
@@ -116,21 +117,21 @@ func (f *FSM) Step(ctx context.Context) (state, bool, error) {
 	case Close:
 		return s, true, nil
 	case Open:
-		next, err := f.hooks.OnOpen(ctx, s)
+		next, err := f.hooks.OnOpen(ctx, f.data, s)
 		if err != nil {
 			return s, false, err
 		}
 		f.state = next
 		return next, false, nil
 	case Read:
-		next, err := f.hooks.OnRead(ctx, s)
+		next, err := f.hooks.OnRead(ctx, f.data, s)
 		if err != nil {
 			return s, false, err
 		}
 		f.state = next
 		return next, false, nil
 	case Write:
-		next, err := f.hooks.OnWrite(ctx, s)
+		next, err := f.hooks.OnWrite(ctx, f.data, s)
 		if err != nil {
 			return s, false, err
 		}

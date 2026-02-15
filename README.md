@@ -39,7 +39,7 @@ go generate ./...
 
 - Persist `fsm.CurrentState().Key()`.
 - Load it later with `NewState(key)`.
-- Resume with `CreateFSMWithState(restoredState, hooks)`.
+- Resume with `CreateFSMWithState(restoredState, data, hooks)`.
 
 ## Rust-like behavior
 
@@ -55,12 +55,14 @@ This makes illegal transitions unrepresentable in user hook signatures.
 Example:
 
 ```go
-hooks := Hooks{
-	OnOpen: func(_ context.Context, s Open) (ReadWrite, error) {
+type Data struct{}
+
+hooks := Hooks[Data]{
+	OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
 		return s.ToRead(), nil
 	},
 }
 
-next, _ := hooks.OnOpen(context.Background(), Open{})
+next, _ := hooks.OnOpen(context.Background(), Data{}, Open{})
 _ = next
 ```

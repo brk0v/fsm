@@ -264,11 +264,11 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString("}\n\n")
 	}
 
-	b.WriteString("type Hooks struct {\n")
+	b.WriteString("type Hooks[Data any] struct {\n")
 	for _, st := range m.NonTerminal {
 		b.WriteString("\tOn")
 		b.WriteString(st.TypeName)
-		b.WriteString(" func(context.Context, ")
+		b.WriteString(" func(context.Context, Data, ")
 		b.WriteString(st.TypeName)
 		b.WriteString(") (")
 		b.WriteString(m.UnionReturnBy[st.Key])
@@ -276,7 +276,7 @@ func generate(m machineModel) ([]byte, error) {
 	}
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (h Hooks) Validate() error {\n")
+	b.WriteString("func (h Hooks[Data]) Validate() error {\n")
 	for _, st := range m.NonTerminal {
 		b.WriteString("\tif h.On")
 		b.WriteString(st.TypeName)
@@ -289,32 +289,33 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\treturn nil\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("type FSM struct {\n")
+	b.WriteString("type FSM[Data any] struct {\n")
 	b.WriteString("\tstate state\n")
-	b.WriteString("\thooks Hooks\n")
+	b.WriteString("\tdata Data\n")
+	b.WriteString("\thooks Hooks[Data]\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func CreateFSM(hooks Hooks) (*FSM, error) {\n")
+	b.WriteString("func CreateFSM[Data any](data Data, hooks Hooks[Data]) (*FSM[Data], error) {\n")
 	b.WriteString("\treturn CreateFSMWithState(")
 	b.WriteString(m.InitialType)
-	b.WriteString("{}, hooks)\n")
+	b.WriteString("{}, data, hooks)\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func CreateFSMWithState(start state, hooks Hooks) (*FSM, error) {\n")
+	b.WriteString("func CreateFSMWithState[Data any](start state, data Data, hooks Hooks[Data]) (*FSM[Data], error) {\n")
 	b.WriteString("\tif err := hooks.Validate(); err != nil {\n")
 	b.WriteString("\t\treturn nil, err\n")
 	b.WriteString("\t}\n")
 	b.WriteString("\tif !isKnownState(start) {\n")
 	b.WriteString("\t\treturn nil, fmt.Errorf(\"unknown start state key %q\", start.Key())\n")
 	b.WriteString("\t}\n")
-	b.WriteString("\treturn &FSM{state: start, hooks: hooks}, nil\n")
+	b.WriteString("\treturn &FSM[Data]{state: start, data: data, hooks: hooks}, nil\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (f *FSM) CurrentState() state {\n")
+	b.WriteString("func (f *FSM[Data]) CurrentState() state {\n")
 	b.WriteString("\treturn f.state\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (f *FSM) Run(ctx context.Context) (state, error) {\n")
+	b.WriteString("func (f *FSM[Data]) Run(ctx context.Context) (state, error) {\n")
 	b.WriteString("\tfor {\n")
 	b.WriteString("\t\tnext, done, err := f.Step(ctx)\n")
 	b.WriteString("\t\tif err != nil {\n")
@@ -326,7 +327,7 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\t}\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (f *FSM) Step(ctx context.Context) (state, bool, error) {\n")
+	b.WriteString("func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {\n")
 	b.WriteString("\tselect {\n")
 	b.WriteString("\tcase <-ctx.Done():\n")
 	b.WriteString("\t\treturn f.state, false, ctx.Err()\n")
@@ -343,7 +344,7 @@ func generate(m machineModel) ([]byte, error) {
 		}
 		b.WriteString("\t\tnext, err := f.hooks.On")
 		b.WriteString(st.TypeName)
-		b.WriteString("(ctx, s)\n")
+		b.WriteString("(ctx, f.data, s)\n")
 		b.WriteString("\t\tif err != nil {\n")
 		b.WriteString("\t\t\treturn s, false, err\n")
 		b.WriteString("\t\t}\n")
