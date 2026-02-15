@@ -475,7 +475,7 @@ func TestBeforeTransitionAllTargets(t *testing.T) {
 		},
 	}
 
-	targets := []state{
+	targets := []State{
 		ClosedResolved{},
 		ClosedUnrepairable{},
 		CustomerConfirmation{},
@@ -531,7 +531,7 @@ func TestTypeKeyAndMarkerMethods(t *testing.T) {
 	(Triage{}).isState()
 	(WaitForParts{}).isState()
 
-	keys := []state{
+	keys := []State{
 		ClosedResolved{}, ClosedUnrepairable{}, CustomerConfirmation{}, OnSiteDispatch{},
 		PartsOrdering{}, PerformRepair{}, QualityCheck{}, RemoteDiagnosis{},
 		ReportIssue{}, ScheduleRepair{}, Triage{}, WaitForParts{},
@@ -545,7 +545,7 @@ func TestTypeKeyAndMarkerMethods(t *testing.T) {
 
 func TestIsKnownState(t *testing.T) {
 	cases := []struct {
-		s    state
+		s    State
 		want bool
 	}{
 		{ClosedResolved{}, true},

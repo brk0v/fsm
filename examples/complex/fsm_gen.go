@@ -7,7 +7,7 @@ import (
 	"fmt"
 )
 
-type state interface {
+type State interface {
 	isState()
 	Key() string
 }
@@ -139,27 +139,27 @@ func (WaitForParts) ToScheduleRepair() ScheduleRepair {
 }
 
 type ClosedResolvedClosedUnrepairable interface {
-	state
+	State
 	isClosedResolvedClosedUnrepairable()
 }
 
 type PartsOrderingScheduleRepair interface {
-	state
+	State
 	isPartsOrderingScheduleRepair()
 }
 
 type CustomerConfirmationPerformRepair interface {
-	state
+	State
 	isCustomerConfirmationPerformRepair()
 }
 
 type ClosedUnrepairablePartsOrderingScheduleRepair interface {
-	state
+	State
 	isClosedUnrepairablePartsOrderingScheduleRepair()
 }
 
 type OnSiteDispatchRemoteDiagnosis interface {
-	state
+	State
 	isOnSiteDispatchRemoteDiagnosis()
 }
 
@@ -270,7 +270,7 @@ func (t *Transitions[Data]) setDefaults() {
 }
 
 type FSM[Data any] struct {
-	state       state
+	state       State
 	data        Data
 	transitions Transitions[Data]
 }
@@ -279,7 +279,7 @@ func CreateFSM[Data any](data Data, transitions Transitions[Data]) (*FSM[Data], 
 	return CreateFSMWithState(ReportIssue{}, data, transitions)
 }
 
-func CreateFSMWithState[Data any](start state, data Data, transitions Transitions[Data]) (*FSM[Data], error) {
+func CreateFSMWithState[Data any](start State, data Data, transitions Transitions[Data]) (*FSM[Data], error) {
 	transitions.setDefaults()
 	if err := transitions.Validate(); err != nil {
 		return nil, err
@@ -293,11 +293,11 @@ func CreateFSMWithState[Data any](start state, data Data, transitions Transition
 	return &FSM[Data]{state: start, data: data, transitions: transitions}, nil
 }
 
-func (f *FSM[Data]) CurrentState() state {
+func (f *FSM[Data]) CurrentState() State {
 	return f.state
 }
 
-func (f *FSM[Data]) Run(ctx context.Context) (state, error) {
+func (f *FSM[Data]) Run(ctx context.Context) (State, error) {
 	for {
 		next, done, err := f.Step(ctx)
 		if err != nil {
@@ -309,7 +309,7 @@ func (f *FSM[Data]) Run(ctx context.Context) (state, error) {
 	}
 }
 
-func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
+func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 	select {
 	case <-ctx.Done():
 		return f.state, false, ctx.Err()
@@ -428,7 +428,7 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 	}
 }
 
-func (f *FSM[Data]) beforeTransition(ctx context.Context, next state) error {
+func (f *FSM[Data]) beforeTransition(ctx context.Context, next State) error {
 	switch n := next.(type) {
 	case ClosedResolved:
 		return f.transitions.BeforeClosedResolved(ctx, f.data)
@@ -459,7 +459,7 @@ func (f *FSM[Data]) beforeTransition(ctx context.Context, next state) error {
 	}
 }
 
-func NewState(key string) (state, error) {
+func NewState(key string) (State, error) {
 	switch key {
 	case "closed_resolved":
 		return ClosedResolved{}, nil
@@ -490,7 +490,7 @@ func NewState(key string) (state, error) {
 	}
 }
 
-func isKnownState(s state) bool {
+func isKnownState(s State) bool {
 	switch s.(type) {
 	case ClosedResolved:
 		return true
