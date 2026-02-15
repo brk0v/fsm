@@ -129,13 +129,14 @@ var File_proto_fsm_proto protoreflect.FileDescriptor
 
 const file_proto_fsm_proto_rawDesc = "" +
 	"\n" +
-	"\x0fproto/fsm.proto\x12\tgosm.spec\"X\n" +
+	"\x0fproto/fsm.proto\x12\n" +
+	"gofsm.spec\"Y\n" +
 	"\aMachine\x12#\n" +
-	"\rinitial_state\x18\x01 \x01(\tR\finitialState\x12(\n" +
-	"\x06states\x18\x02 \x03(\v2\x10.gosm.spec.StateR\x06states\"/\n" +
+	"\rinitial_state\x18\x01 \x01(\tR\finitialState\x12)\n" +
+	"\x06states\x18\x02 \x03(\v2\x11.gofsm.spec.StateR\x06states\"/\n" +
 	"\x05State\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
-	"\x04next\x18\x02 \x03(\tR\x04nextB#Z!github.com/brk0v/gosm/proto;fsmpbb\x06proto3"
+	"\x04next\x18\x02 \x03(\tR\x04nextB$Z\"github.com/brk0v/gofsm/proto;fsmpbb\x06proto3"
 
 var (
 	file_proto_fsm_proto_rawDescOnce sync.Once
@@ -151,11 +152,11 @@ func file_proto_fsm_proto_rawDescGZIP() []byte {
 
 var file_proto_fsm_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_proto_fsm_proto_goTypes = []any{
-	(*Machine)(nil), // 0: gosm.spec.Machine
-	(*State)(nil),   // 1: gosm.spec.State
+	(*Machine)(nil), // 0: gofsm.spec.Machine
+	(*State)(nil),   // 1: gofsm.spec.State
 }
 var file_proto_fsm_proto_depIdxs = []int32{
-	1, // 0: gosm.spec.Machine.states:type_name -> gosm.spec.State
+	1, // 0: gofsm.spec.Machine.states:type_name -> gofsm.spec.State
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

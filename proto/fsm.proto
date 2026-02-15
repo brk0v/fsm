@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package gosm.spec;
+package gofsm.spec;
 
-option go_package = "github.com/brk0v/gosm/proto;fsmpb";
+option go_package = "github.com/brk0v/gofsm/proto;fsmpb";
 
 message Machine {
   string initial_state = 1;

@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	fsmpb "github.com/brk0v/gosm/proto"
+	fsmpb "github.com/brk0v/gofsm/proto"
 	"google.golang.org/protobuf/encoding/prototext"
 )
 

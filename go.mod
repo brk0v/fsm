@@ -1,4 +1,4 @@
-module github.com/brk0v/gosm
+module github.com/brk0v/gofsm
 
 go 1.24.2
 

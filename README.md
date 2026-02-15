@@ -1,4 +1,4 @@
-# gosm
+# gofsm
 
 Go finite state machine generator with compile-time-verifiable transitions.
 
@@ -27,7 +27,7 @@ states: { name: "close" }
 ## Generate
 
 ```bash
-go run ./cmd/gosm-gen -in examples/docfsm/machine.textproto -out examples/docfsm/fsm_gen.go -pkg docfsm
+go run ./cmd/gofsm-gen-fsm -in examples/docfsm/machine.textproto -out examples/docfsm/fsm_gen.go -pkg docfsm
 ```
 
 Or from the example package:
