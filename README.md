@@ -38,7 +38,7 @@ go generate ./...
 ## Restore flow
 
 - Persist `fsm.CurrentState().Key()`.
-- Load it later with `DecodeState(key)`.
+- Load it later with `NewState(key)`.
 - Resume with `CreateFSMWithState(restoredState, hooks)`.
 
 ## Rust-like behavior

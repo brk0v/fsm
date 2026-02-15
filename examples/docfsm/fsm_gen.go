@@ -7,7 +7,7 @@ import (
 	"fmt"
 )
 
-type State interface {
+type state interface {
 	isState()
 	Key() string
 }
@@ -47,7 +47,7 @@ func (Write) ToClose() Close {
 }
 
 type ReadWrite interface {
-	State
+	state
 	isReadWrite()
 }
 
@@ -71,7 +71,7 @@ func (h Hooks) Validate() error {
 }
 
 type FSM struct {
-	state State
+	state state
 	hooks Hooks
 }
 
@@ -79,7 +79,7 @@ func CreateFSM(hooks Hooks) (*FSM, error) {
 	return CreateFSMWithState(Open{}, hooks)
 }
 
-func CreateFSMWithState(start State, hooks Hooks) (*FSM, error) {
+func CreateFSMWithState(start state, hooks Hooks) (*FSM, error) {
 	if err := hooks.Validate(); err != nil {
 		return nil, err
 	}
@@ -89,11 +89,11 @@ func CreateFSMWithState(start State, hooks Hooks) (*FSM, error) {
 	return &FSM{state: start, hooks: hooks}, nil
 }
 
-func (f *FSM) CurrentState() State {
+func (f *FSM) CurrentState() state {
 	return f.state
 }
 
-func (f *FSM) Run(ctx context.Context) (State, error) {
+func (f *FSM) Run(ctx context.Context) (state, error) {
 	for {
 		next, done, err := f.Step(ctx)
 		if err != nil {
@@ -105,7 +105,7 @@ func (f *FSM) Run(ctx context.Context) (State, error) {
 	}
 }
 
-func (f *FSM) Step(ctx context.Context) (State, bool, error) {
+func (f *FSM) Step(ctx context.Context) (state, bool, error) {
 	select {
 	case <-ctx.Done():
 		return f.state, false, ctx.Err()
@@ -141,7 +141,7 @@ func (f *FSM) Step(ctx context.Context) (State, bool, error) {
 	}
 }
 
-func DecodeState(key string) (State, error) {
+func NewState(key string) (state, error) {
 	switch key {
 	case "close":
 		return Close{}, nil
@@ -156,7 +156,7 @@ func DecodeState(key string) (State, error) {
 	}
 }
 
-func isKnownState(s State) bool {
+func isKnownState(s state) bool {
 	switch s.(type) {
 	case Close:
 		return true

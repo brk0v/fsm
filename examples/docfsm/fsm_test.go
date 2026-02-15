@@ -45,9 +45,9 @@ func TestRestoreFromStorageState(t *testing.T) {
 		},
 	}
 
-	restored, err := DecodeState("write")
+	restored, err := NewState("write")
 	if err != nil {
-		t.Fatalf("DecodeState: %v", err)
+		t.Fatalf("NewState: %v", err)
 	}
 
 	fsm, err := CreateFSMWithState(restored, hooks)
