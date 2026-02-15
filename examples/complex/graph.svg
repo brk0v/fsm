@@ -1,50 +1,200 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
-<defs>
-<marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
-<polygon points="0 0, 10 3.5, 0 7" fill="#2b2b2b" />
-</marker>
-</defs>
-<rect width="100%" height="100%" fill="#fafafa" />
-<path d="M 750.23 185.46 Q 782.00 193.97 813.77 202.49" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 900.77 252.71 Q 924.03 275.97 947.29 299.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 890.00 260.98 Q 946.00 357.97 1002.00 454.97" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 984.06 388.00 Q 984.06 500.00 984.06 612.00" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 958.06 381.03 Q 842.03 582.00 726.00 782.97" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 933.83 322.54 Q 760.03 275.97 586.23 229.40" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 1014.54 550.23 Q 1006.03 582.00 997.51 613.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 991.23 536.77 Q 864.00 664.00 736.77 791.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 947.29 700.77 Q 898.57 698.57 900.77 747.29" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 900.77 747.29 Q 949.48 749.48 947.29 700.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 813.77 797.51 Q 782.00 806.03 750.23 814.54" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 649.77 814.54 Q 618.00 806.03 586.23 797.51" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 499.23 747.29 Q 501.43 698.57 452.71 700.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 452.71 700.77 Q 450.52 749.48 499.23 747.29" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 402.49 613.77 Q 393.97 582.00 385.46 550.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 385.46 449.77 Q 393.97 418.00 402.49 386.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<path d="M 398.00 454.97 Q 454.00 357.97 510.00 260.98" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
-<circle cx="700.00" cy="172.00" r="52.00" fill="#ecfdf5" stroke="#166534" stroke-width="3" />
-<text x="700.00" y="176.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">report_issue</text>
-<circle cx="864.00" cy="215.94" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="864.00" y="219.94" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">triage</text>
-<circle cx="984.06" cy="336.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="984.06" y="340.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">remote_diagnosis</text>
-<circle cx="1028.00" cy="500.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="1028.00" y="504.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">on_site_dispatch</text>
-<circle cx="984.06" cy="664.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="984.06" y="668.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">parts_ordering</text>
-<circle cx="864.00" cy="784.06" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="864.00" y="788.06" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">wait_for_parts</text>
-<circle cx="700.00" cy="828.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="700.00" y="832.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">schedule_repair</text>
-<circle cx="536.00" cy="784.06" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="536.00" y="788.06" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">perform_repair</text>
-<circle cx="415.94" cy="664.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="415.94" y="668.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">quality_check</text>
-<circle cx="372.00" cy="500.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="372.00" y="504.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">customer_confirmation</text>
-<circle cx="415.94" cy="336.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="415.94" y="340.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">closed_resolved</text>
-<circle cx="536.00" cy="215.94" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
-<text x="536.00" y="219.94" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">closed_unrepairable</text>
-<text x="20" y="30" font-family="monospace" font-size="14" fill="#14532d">initial: report_issue</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.42.4 (0)
+ -->
+<!-- Title: fsm Pages: 1 -->
+<svg width="1959pt" height="448pt"
+ viewBox="0.00 0.00 1958.96 447.88" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 443.88)">
+<title>fsm</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-443.88 1954.96,-443.88 1954.96,4 -4,4"/>
+<text text-anchor="middle" x="975.48" y="-424.68" font-family="Helvetica,sans-Serif" font-size="14.00">FSM</text>
+<!-- n_report_issue -->
+<g id="node1" class="node">
+<title>n_report_issue</title>
+<ellipse fill="#ecfdf5" stroke="#166534" cx="109.24" cy="-181.14" rx="65.78" ry="65.78"/>
+<ellipse fill="none" stroke="#166534" cx="109.24" cy="-181.14" rx="69.79" ry="69.79"/>
+<text text-anchor="middle" x="109.24" y="-177.44" font-family="Helvetica,sans-Serif" font-size="14.00">report_issue</text>
+</g>
+<!-- n_triage -->
+<g id="node2" class="node">
+<title>n_triage</title>
+<ellipse fill="none" stroke="#1f2937" cx="251.94" cy="-181.14" rx="37.09" ry="37.09"/>
+<text text-anchor="middle" x="251.94" y="-177.44" font-family="Helvetica,sans-Serif" font-size="14.00">triage</text>
+</g>
+<!-- n_report_issue&#45;&gt;n_triage -->
+<g id="edge1" class="edge">
+<title>n_report_issue&#45;&gt;n_triage</title>
+<path fill="none" stroke="#4a4a4a" d="M178.94,-181.14C187.67,-181.14 196.43,-181.14 204.69,-181.14"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="204.85,-184.64 214.85,-181.14 204.85,-177.64 204.85,-184.64"/>
+</g>
+<!-- n_remote_diagnosis -->
+<g id="node3" class="node">
+<title>n_remote_diagnosis</title>
+<ellipse fill="none" stroke="#1f2937" cx="414.67" cy="-278.14" rx="89.88" ry="89.88"/>
+<text text-anchor="middle" x="414.67" y="-274.44" font-family="Helvetica,sans-Serif" font-size="14.00">remote_diagnosis</text>
+</g>
+<!-- n_triage&#45;&gt;n_remote_diagnosis -->
+<g id="edge2" class="edge">
+<title>n_triage&#45;&gt;n_remote_diagnosis</title>
+<path fill="none" stroke="#4a4a4a" d="M283.93,-199.85C296.86,-207.65 312.57,-217.13 328.54,-226.77"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="327.05,-229.96 337.42,-232.13 330.67,-223.96 327.05,-229.96"/>
+</g>
+<!-- n_on_site_dispatch -->
+<g id="node4" class="node">
+<title>n_on_site_dispatch</title>
+<ellipse fill="none" stroke="#1f2937" cx="414.67" cy="-85.14" rx="85.29" ry="85.29"/>
+<text text-anchor="middle" x="414.67" y="-81.44" font-family="Helvetica,sans-Serif" font-size="14.00">on_site_dispatch</text>
+</g>
+<!-- n_triage&#45;&gt;n_on_site_dispatch -->
+<g id="edge3" class="edge">
+<title>n_triage&#45;&gt;n_on_site_dispatch</title>
+<path fill="none" stroke="#4a4a4a" d="M284.31,-162.4C298.16,-154.13 315.14,-143.99 332.2,-133.8"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="334.32,-136.62 341.11,-128.48 330.73,-130.61 334.32,-136.62"/>
+</g>
+<!-- n_parts_ordering -->
+<g id="node5" class="node">
+<title>n_parts_ordering</title>
+<ellipse fill="none" stroke="#1f2937" cx="617.06" cy="-173.14" rx="76.89" ry="76.89"/>
+<text text-anchor="middle" x="617.06" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">parts_ordering</text>
+</g>
+<!-- n_remote_diagnosis&#45;&gt;n_parts_ordering -->
+<g id="edge4" class="edge">
+<title>n_remote_diagnosis&#45;&gt;n_parts_ordering</title>
+<path fill="none" stroke="#4a4a4a" d="M494.58,-236.79C509.46,-229 524.99,-220.86 539.78,-213.11"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="541.65,-216.08 548.88,-208.34 538.4,-209.88 541.65,-216.08"/>
+</g>
+<!-- n_schedule_repair -->
+<g id="node7" class="node">
+<title>n_schedule_repair</title>
+<ellipse fill="none" stroke="#1f2937" cx="995.83" cy="-173.14" rx="81.79" ry="81.79"/>
+<text text-anchor="middle" x="995.83" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">schedule_repair</text>
+</g>
+<!-- n_remote_diagnosis&#45;&gt;n_schedule_repair -->
+<g id="edge5" class="edge">
+<title>n_remote_diagnosis&#45;&gt;n_schedule_repair</title>
+<path fill="none" stroke="#4a4a4a" d="M504.05,-288.36C599.18,-296.09 753.58,-299.09 877.94,-256.14 894.26,-250.51 910.32,-241.83 925.07,-232.17"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="927.28,-234.9 933.59,-226.39 923.35,-229.11 927.28,-234.9"/>
+</g>
+<!-- n_closed_unrepairable -->
+<g id="node12" class="node">
+<title>n_closed_unrepairable</title>
+<ellipse fill="none" stroke="#1f2937" cx="1850.22" cy="-316.14" rx="100.98" ry="100.98"/>
+<text text-anchor="middle" x="1850.22" y="-312.44" font-family="Helvetica,sans-Serif" font-size="14.00">closed_unrepairable</text>
+</g>
+<!-- n_remote_diagnosis&#45;&gt;n_closed_unrepairable -->
+<g id="edge6" class="edge">
+<title>n_remote_diagnosis&#45;&gt;n_closed_unrepairable</title>
+<path fill="none" stroke="#4a4a4a" d="M502.64,-296.45C515.25,-298.65 528.11,-300.64 540.37,-302.14 656.33,-316.33 686.02,-316.14 802.85,-316.14 802.85,-316.14 802.85,-316.14 1377.55,-316.14 1501.4,-316.14 1643.53,-316.14 1739.12,-316.14"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1739.38,-319.64 1749.38,-316.14 1739.38,-312.64 1739.38,-319.64"/>
+</g>
+<!-- n_on_site_dispatch&#45;&gt;n_parts_ordering -->
+<g id="edge7" class="edge">
+<title>n_on_site_dispatch&#45;&gt;n_parts_ordering</title>
+<path fill="none" stroke="#4a4a4a" d="M492.86,-119.04C507.33,-125.39 522.48,-132.05 537.01,-138.43"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="535.89,-141.76 546.45,-142.57 538.7,-135.35 535.89,-141.76"/>
+</g>
+<!-- n_on_site_dispatch&#45;&gt;n_schedule_repair -->
+<g id="edge8" class="edge">
+<title>n_on_site_dispatch&#45;&gt;n_schedule_repair</title>
+<path fill="none" stroke="#4a4a4a" d="M499.11,-71.28C593.61,-58.91 750.96,-48.5 877.94,-90.14 894.35,-95.52 910.45,-104.08 925.2,-113.71"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="923.48,-116.77 933.73,-119.48 927.41,-110.97 923.48,-116.77"/>
+</g>
+<!-- n_wait_for_parts -->
+<g id="node6" class="node">
+<title>n_wait_for_parts</title>
+<ellipse fill="none" stroke="#1f2937" cx="803.85" cy="-173.14" rx="74.19" ry="74.19"/>
+<text text-anchor="middle" x="803.85" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">wait_for_parts</text>
+</g>
+<!-- n_parts_ordering&#45;&gt;n_wait_for_parts -->
+<g id="edge9" class="edge">
+<title>n_parts_ordering&#45;&gt;n_wait_for_parts</title>
+<path fill="none" stroke="#4a4a4a" d="M693.49,-166.49C702.09,-166.39 710.9,-166.37 719.61,-166.42"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="719.72,-169.92 729.75,-166.53 719.79,-162.92 719.72,-169.92"/>
+</g>
+<!-- n_wait_for_parts&#45;&gt;n_parts_ordering -->
+<g id="edge10" class="edge">
+<title>n_wait_for_parts&#45;&gt;n_parts_ordering</title>
+<path fill="none" stroke="#4a4a4a" d="M729.75,-179.76C721.18,-179.88 712.38,-179.92 703.66,-179.88"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="703.51,-176.37 693.49,-179.79 703.46,-183.37 703.51,-176.37"/>
+</g>
+<!-- n_wait_for_parts&#45;&gt;n_schedule_repair -->
+<g id="edge11" class="edge">
+<title>n_wait_for_parts&#45;&gt;n_schedule_repair</title>
+<path fill="none" stroke="#4a4a4a" d="M878.03,-173.14C886.44,-173.14 895.1,-173.14 903.71,-173.14"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="903.79,-176.64 913.79,-173.14 903.79,-169.64 903.79,-176.64"/>
+</g>
+<!-- n_perform_repair -->
+<g id="node8" class="node">
+<title>n_perform_repair</title>
+<ellipse fill="none" stroke="#1f2937" cx="1191.07" cy="-173.14" rx="77.19" ry="77.19"/>
+<text text-anchor="middle" x="1191.07" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">perform_repair</text>
+</g>
+<!-- n_schedule_repair&#45;&gt;n_perform_repair -->
+<g id="edge12" class="edge">
+<title>n_schedule_repair&#45;&gt;n_perform_repair</title>
+<path fill="none" stroke="#4a4a4a" d="M1077.94,-173.14C1086.31,-173.14 1094.84,-173.14 1103.27,-173.14"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1103.49,-176.64 1113.49,-173.14 1103.49,-169.64 1103.49,-176.64"/>
+</g>
+<!-- n_quality_check -->
+<g id="node9" class="node">
+<title>n_quality_check</title>
+<ellipse fill="none" stroke="#1f2937" cx="1376.55" cy="-173.14" rx="72.29" ry="72.29"/>
+<text text-anchor="middle" x="1376.55" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">quality_check</text>
+</g>
+<!-- n_perform_repair&#45;&gt;n_quality_check -->
+<g id="edge13" class="edge">
+<title>n_perform_repair&#45;&gt;n_quality_check</title>
+<path fill="none" stroke="#4a4a4a" d="M1268.29,-166.48C1276.92,-166.38 1285.75,-166.37 1294.44,-166.43"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1294.53,-169.93 1304.57,-166.55 1294.61,-162.93 1294.53,-169.93"/>
+</g>
+<!-- n_quality_check&#45;&gt;n_perform_repair -->
+<g id="edge14" class="edge">
+<title>n_quality_check&#45;&gt;n_perform_repair</title>
+<path fill="none" stroke="#4a4a4a" d="M1304.57,-179.74C1296.02,-179.87 1287.22,-179.92 1278.49,-179.88"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1278.31,-176.38 1268.29,-179.81 1278.26,-183.38 1278.31,-176.38"/>
+</g>
+<!-- n_customer_confirmation -->
+<g id="node10" class="node">
+<title>n_customer_confirmation</title>
+<ellipse fill="none" stroke="#1f2937" cx="1599.09" cy="-173.14" rx="114.28" ry="114.28"/>
+<text text-anchor="middle" x="1599.09" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">customer_confirmation</text>
+</g>
+<!-- n_quality_check&#45;&gt;n_customer_confirmation -->
+<g id="edge15" class="edge">
+<title>n_quality_check&#45;&gt;n_customer_confirmation</title>
+<path fill="none" stroke="#4a4a4a" d="M1448.85,-173.14C1457.08,-173.14 1465.65,-173.14 1474.32,-173.14"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1474.55,-176.64 1484.55,-173.14 1474.55,-169.64 1474.55,-176.64"/>
+</g>
+<!-- n_closed_resolved -->
+<g id="node11" class="node">
+<title>n_closed_resolved</title>
+<ellipse fill="none" stroke="#1f2937" cx="1850.22" cy="-115.14" rx="81.79" ry="81.79"/>
+<text text-anchor="middle" x="1850.22" y="-111.44" font-family="Helvetica,sans-Serif" font-size="14.00">closed_resolved</text>
+</g>
+<!-- n_customer_confirmation&#45;&gt;n_closed_resolved -->
+<g id="edge16" class="edge">
+<title>n_customer_confirmation&#45;&gt;n_closed_resolved</title>
+<path fill="none" stroke="#4a4a4a" d="M1710.81,-147.37C1727.38,-143.51 1744.29,-139.57 1760.33,-135.84"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1761.25,-139.22 1770.2,-133.54 1759.66,-132.4 1761.25,-139.22"/>
+</g>
+<!-- n_customer_confirmation&#45;&gt;n_closed_unrepairable -->
+<g id="edge17" class="edge">
+<title>n_customer_confirmation&#45;&gt;n_closed_unrepairable</title>
+<path fill="none" stroke="#4a4a4a" d="M1698.55,-229.66C1716.67,-240.06 1735.56,-250.9 1753.59,-261.25"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="1751.95,-264.35 1762.36,-266.29 1755.43,-258.27 1751.95,-264.35"/>
+</g>
+<!-- __start -->
+<g id="node13" class="node">
+<title>__start</title>
+<ellipse fill="#1f2937" stroke="#1f2937" cx="1.8" cy="-181.14" rx="1.8" ry="1.8"/>
+</g>
+<!-- __start&#45;&gt;n_report_issue -->
+<g id="edge18" class="edge">
+<title>__start&#45;&gt;n_report_issue</title>
+<path fill="none" stroke="#4a4a4a" d="M3.98,-181.14C7.25,-181.14 16.97,-181.14 29.24,-181.14"/>
+<polygon fill="#4a4a4a" stroke="#4a4a4a" points="29.55,-184.64 39.55,-181.14 29.55,-177.64 29.55,-184.64"/>
+</g>
+</g>
 </svg>

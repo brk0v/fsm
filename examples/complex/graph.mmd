@@ -1,4 +1,16 @@
 stateDiagram-v2
+    state "report_issue" as report_issue
+    state "triage" as triage
+    state "remote_diagnosis" as remote_diagnosis
+    state "on_site_dispatch" as on_site_dispatch
+    state "parts_ordering" as parts_ordering
+    state "wait_for_parts" as wait_for_parts
+    state "schedule_repair" as schedule_repair
+    state "perform_repair" as perform_repair
+    state "quality_check" as quality_check
+    state "customer_confirmation" as customer_confirmation
+    state "closed_resolved" as closed_resolved
+    state "closed_unrepairable" as closed_unrepairable
     [*] --> report_issue
     report_issue --> triage
     triage --> remote_diagnosis
@@ -17,5 +29,3 @@ stateDiagram-v2
     quality_check --> customer_confirmation
     customer_confirmation --> closed_resolved
     customer_confirmation --> closed_unrepairable
-    closed_resolved
-    closed_unrepairable

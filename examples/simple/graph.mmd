@@ -1,7 +1,10 @@
 stateDiagram-v2
+    state "open" as open
+    state "read" as read
+    state "write" as write
+    state "close" as close
     [*] --> open
     open --> read
     open --> write
     read --> close
     write --> close
-    close
