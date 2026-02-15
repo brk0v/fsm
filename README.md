@@ -4,19 +4,19 @@ Go finite state machine with compile-time-verifiable transitions.
 
 ## Features
 
- - **No runtime surprises** – strong typing and compilation time chechks.
- - **Easy to change FSM** – add a new state, regenerate FSM and fix compilation errors.
+- **No runtime surprises** - strong typing and compile-time checks.
+- **Easy to change FSM** - add a new state, regenerate FSM and fix compilation errors.
 
 ## Model
 
-- Generated code enforces transition types **at compile time** using per-state types and union interfaces **emulaging sumtypes** (unions).
+- Generated code enforces transition types **at compile time** using per-state types and union interfaces **emulating sum types** (unions).
 - States and transitions are declared in `protobuf` text format.
 - Transitions are not part of `protobuf` and are provided in `CreateFSM`/`CreateFSMWithState`.
 
 
 # Example
 
-Schema: `proto/fsm.proto`
+Schema: `proto/fsm/v1/fsm.proto`
 
 Example FSM config: `examples/simple/fsm.textproto`
 
