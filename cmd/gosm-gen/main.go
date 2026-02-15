@@ -12,7 +12,7 @@ import (
 	"strings"
 	"unicode"
 
-	specpb "github.com/brk0v/gosm/proto"
+	fsmpb "github.com/brk0v/gosm/proto"
 	"google.golang.org/protobuf/encoding/prototext"
 )
 
@@ -66,20 +66,20 @@ func main() {
 	}
 }
 
-func readSpec(path string) (*specpb.Machine, error) {
+func readSpec(path string) (*fsmpb.Machine, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("read spec: %w", err)
 	}
 
-	m := &specpb.Machine{}
+	m := &fsmpb.Machine{}
 	if err := prototext.Unmarshal(raw, m); err != nil {
 		return nil, fmt.Errorf("parse prototext: %w", err)
 	}
 	return m, nil
 }
 
-func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, error) {
+func buildModel(spec *fsmpb.Machine, pkg, sourceName string) (machineModel, error) {
 	if spec.GetInitialState() == "" {
 		return machineModel{}, errors.New("machine.initial_state is required")
 	}

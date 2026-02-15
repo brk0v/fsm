@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="strokeWidth">
+<polygon points="0 0, 10 3.5, 0 7" fill="#2b2b2b" />
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#fafafa" />
+<path d="M 746.80 99.20 a 24.96 24.96 0 1 1 -0.1 0" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 750.23 185.46 Q 772.68 228.75 813.77 202.49" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 813.77 202.49 Q 791.32 159.20 750.23 185.46" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 910.80 143.14 a 24.96 24.96 0 1 1 -0.1 0" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 900.77 252.71 Q 898.57 301.43 947.29 299.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 947.29 299.23 Q 949.48 250.52 900.77 252.71" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 997.51 386.23 Q 1006.03 418.00 1014.54 449.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1002.00 454.97 Q 946.00 357.97 890.00 260.98" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1074.80 427.20 a 24.96 24.96 0 1 1 -0.1 0" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 1014.54 550.23 Q 1006.03 582.00 997.51 613.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 984.06 612.00 Q 984.06 500.00 984.06 388.00" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 947.29 700.77 Q 924.03 724.03 900.77 747.29" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 877.46 733.83 Q 924.03 560.03 970.60 386.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 813.77 797.51 Q 772.68 771.25 750.23 814.54" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 812.00 784.06 Q 700.00 784.06 588.00 784.06" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 726.00 782.97 Q 842.03 582.00 958.06 381.03" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 750.23 814.54 Q 791.32 840.80 813.77 797.51" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 572.77 747.29 Q 760.03 560.03 947.29 372.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 586.23 797.51 Q 618.00 806.03 649.77 814.54" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 499.23 747.29 Q 475.97 724.03 452.71 700.77" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 466.17 650.54 Q 721.97 582.00 977.77 513.46" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 402.49 613.77 Q 393.97 582.00 385.46 550.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 385.46 449.77 Q 393.97 418.00 402.49 386.23" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 398.00 454.97 Q 454.00 357.97 510.00 260.98" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 460.98 310.00 Q 557.97 254.00 654.97 198.00" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 452.71 299.23 Q 475.97 275.97 499.23 252.71" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 586.23 202.49 Q 618.00 193.97 649.77 185.46" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 582.80 143.14 a 24.96 24.96 0 1 1 -0.1 0" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 581.03 241.94 Q 782.00 357.97 982.97 474.00" fill="none" stroke="#4a4a4a" stroke-width="2" marker-end="url(#arrow)" />
+<circle cx="700.00" cy="172.00" r="52.00" fill="#ecfdf5" stroke="#166534" stroke-width="3" />
+<text x="700.00" y="176.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">browsing</text>
+<circle cx="864.00" cy="215.94" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="864.00" y="219.94" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">cart</text>
+<circle cx="984.06" cy="336.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="984.06" y="340.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">checkout</text>
+<circle cx="1028.00" cy="500.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="1028.00" y="504.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">verify_inventory</text>
+<circle cx="984.06" cy="664.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="984.06" y="668.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">choose_shipping</text>
+<circle cx="864.00" cy="784.06" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="864.00" y="788.06" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">payment_processing</text>
+<circle cx="700.00" cy="828.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="700.00" y="832.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">payment_retry</text>
+<circle cx="536.00" cy="784.06" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="536.00" y="788.06" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">fraud_check</text>
+<circle cx="415.94" cy="664.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="415.94" y="668.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">packaging</text>
+<circle cx="372.00" cy="500.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="372.00" y="504.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">shipped</text>
+<circle cx="415.94" cy="336.00" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="415.94" y="340.00" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">delivered</text>
+<circle cx="536.00" cy="215.94" r="52.00" fill="#ffffff" stroke="#1f2937" stroke-width="2" />
+<text x="536.00" y="219.94" text-anchor="middle" font-family="monospace" font-size="13" fill="#111827">return_processing</text>
+<text x="20" y="30" font-family="monospace" font-size="14" fill="#14532d">initial: browsing</text>
+</svg>

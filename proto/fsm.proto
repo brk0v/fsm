@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package gosm.spec;
 
-option go_package = "github.com/brk0v/gosm/proto;specpb";
+option go_package = "github.com/brk0v/gosm/proto;fsmpb";
 
 message Machine {
   string initial_state = 1;

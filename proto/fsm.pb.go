@@ -4,7 +4,7 @@
 // 	protoc        v3.21.12
 // source: proto/fsm.proto
 
-package specpb
+package fsmpb
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -135,7 +135,7 @@ const file_proto_fsm_proto_rawDesc = "" +
 	"\x06states\x18\x02 \x03(\v2\x10.gosm.spec.StateR\x06states\"/\n" +
 	"\x05State\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
-	"\x04next\x18\x02 \x03(\tR\x04nextB$Z\"github.com/brk0v/gosm/proto;specpbb\x06proto3"
+	"\x04next\x18\x02 \x03(\tR\x04nextB#Z!github.com/brk0v/gosm/proto;fsmpbb\x06proto3"
 
 var (
 	file_proto_fsm_proto_rawDescOnce sync.Once
