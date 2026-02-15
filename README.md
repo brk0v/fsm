@@ -1,0 +1,53 @@
+# gosm
+
+Go finite state machine generator with compile-time-verifiable transitions.
+
+## Model
+
+- States and transitions are declared in protobuf text format.
+- Hooks are not part of protobuf and are provided in `CreateFSM`/`CreateFSMWithState`.
+- Generated code enforces transition types at compile time using per-state types and union interfaces.
+
+## Spec
+
+Schema: `proto/fsm.proto`
+
+Example spec: `examples/docfsm/machine.textproto`
+
+```text
+name: "doc_fsm"
+initial_state: "open"
+states: { name: "open"  next: "read"  next: "write" }
+states: { name: "read"  next: "close" }
+states: { name: "write" next: "close" }
+states: { name: "close" }
+```
+
+## Generate
+
+```bash
+go run ./cmd/gosm-gen -in examples/docfsm/machine.textproto -out examples/docfsm/fsm_gen.go -pkg docfsm
+```
+
+Or from the example package:
+
+```bash
+cd examples/docfsm
+go generate ./...
+```
+
+## Restore flow
+
+- Persist `fsm.CurrentState().Key()`.
+- Load it later with `DecodeState(key)`.
+- Resume with `CreateFSMWithState(restoredState, hooks)`.
+
+## Rust-like behavior
+
+The generator emits:
+
+- One type per state (`Open`, `Read`, `Write`, `Close`)
+- Typed union interfaces for branches (`OpenNext`)
+- `Step`/`Run` dispatch with `switch` on concrete state type (similar to `match` over enum variants)
+
+This makes illegal transitions unrepresentable in user hook signatures.

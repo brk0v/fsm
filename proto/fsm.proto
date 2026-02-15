@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package gosm.spec;
+
+option go_package = "github.com/brk0v/gosm/proto;specpb";
+
+message Machine {
+  string name = 1;
+  string initial_state = 2;
+  repeated State states = 3;
+}
+
+message State {
+  string name = 1;
+  repeated string next = 2;
+}
