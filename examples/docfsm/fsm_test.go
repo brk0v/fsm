@@ -17,6 +17,9 @@ func TestRunFromInitial(t *testing.T) {
 		OnWrite: func(context.Context, Data, Write) (Close, error) {
 			return Close{}, nil
 		},
+		OnClose: func(context.Context, Data, Close) error {
+			return nil
+		},
 	}
 
 	fsm, err := CreateFSM(Data{}, transitions)
@@ -44,6 +47,9 @@ func TestRestoreFromStorageState(t *testing.T) {
 		},
 		OnWrite: func(context.Context, Data, Write) (Close, error) {
 			return Close{}, nil
+		},
+		OnClose: func(context.Context, Data, Close) error {
+			return nil
 		},
 	}
 
@@ -89,6 +95,11 @@ func TestDataModifiedOnEveryHookStep(t *testing.T) {
 			d.Trace += "write>"
 			return Close{}, nil
 		},
+		OnClose: func(_ context.Context, d *testData, _ Close) error {
+			d.Steps++
+			d.Trace += "close>"
+			return nil
+		},
 	}
 
 	fsm, err := CreateFSM(data, transitions)
@@ -104,11 +115,11 @@ func TestDataModifiedOnEveryHookStep(t *testing.T) {
 		t.Fatalf("expected Close, got %T", final)
 	}
 
-	if data.Steps != 2 {
-		t.Fatalf("expected 2 transition steps, got %d", data.Steps)
+	if data.Steps != 3 {
+		t.Fatalf("expected 3 transition steps, got %d", data.Steps)
 	}
-	if data.Trace != "open>read>" {
-		t.Fatalf("expected trace open>read>, got %q", data.Trace)
+	if data.Trace != "open>read>close>" {
+		t.Fatalf("expected trace open>read>close>, got %q", data.Trace)
 	}
 }
 
@@ -124,5 +135,57 @@ func TestStateToMethods(t *testing.T) {
 	}
 	if got := (Write{}).ToClose(); got.Key() != "close" {
 		t.Fatalf("expected Write{}.ToClose() key=close, got %q", got.Key())
+	}
+}
+
+func TestBeforeHookRunsBeforeTransition(t *testing.T) {
+	type Data struct {
+		Trace string
+	}
+	data := &Data{}
+	transitions := Transitions[*Data]{
+		OnOpen: func(_ context.Context, d *Data, s Open) (ReadWrite, error) {
+			d.Trace += "on-open>"
+			return s.ToRead(), nil
+		},
+		OnRead: func(_ context.Context, d *Data, s Read) (Close, error) {
+			d.Trace += "on-read>"
+			return Close{}, nil
+		},
+		OnWrite: func(_ context.Context, d *Data, s Write) (Close, error) {
+			return Close{}, nil
+		},
+		OnClose: func(_ context.Context, d *Data, s Close) error {
+			d.Trace += "on-close>"
+			return nil
+		},
+		BeforeOpen: func(_ context.Context, d *Data) error {
+			d.Trace += "before-open>"
+			return nil
+		},
+		BeforeRead: func(_ context.Context, d *Data) error {
+			d.Trace += "before-read>"
+			return nil
+		},
+		BeforeClose: func(_ context.Context, d *Data) error {
+			d.Trace += "before-close>"
+			return nil
+		},
+	}
+
+	fsm, err := CreateFSM(data, transitions)
+	if err != nil {
+		t.Fatalf("CreateFSM: %v", err)
+	}
+
+	final, err := fsm.Run(context.Background())
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, ok := final.(Close); !ok {
+		t.Fatalf("expected Close, got %T", final)
+	}
+	if data.Trace != "on-open>before-read>on-read>before-close>on-close>" {
+		t.Fatalf("expected trace on-open>before-read>on-read>before-close>on-close>, got %q", data.Trace)
 	}
 }

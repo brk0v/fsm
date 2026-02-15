@@ -6,6 +6,8 @@ Go finite state machine generator with compile-time-verifiable transitions.
 
 - States and transitions are declared in protobuf text format.
 - Transitions are not part of protobuf and are provided in `CreateFSM`/`CreateFSMWithState`.
+- Non-terminal states use `On<State>(...) (Next, error)`; terminal states use `On<State>(...) error`.
+- `Before<State>` transition hooks are optional and default to no-op (`err=nil`).
 - Generated code enforces transition types at compile time using per-state types and union interfaces.
 
 ## Spec
@@ -51,6 +53,7 @@ The generator emits:
 - `Step`/`Run` dispatch with `switch` on concrete state type (similar to `match` over enum variants)
 
 This makes illegal transitions unrepresentable in user transition signatures.
+Before hooks run before entering the destination state.
 
 Example:
 
