@@ -4,17 +4,20 @@ Go finite state machine generator with compile-time-verifiable transitions.
 
 ## Model
 
-- States and transitions are declared in protobuf text format.
-- Transitions are not part of protobuf and are provided in `CreateFSM`/`CreateFSMWithState`.
-- Non-terminal states use `On<State>(...) (Next, error)`; terminal states use `On<State>(...) error`.
-- `Before<State>` transition hooks are optional and default to no-op (`err=nil`).
-- Generated code enforces transition types at compile time using per-state types and union interfaces.
+- Generated code enforces transition types **at compile time** using per-state types and union interfaces **emulaging sumtypes** (unions).
+- States and transitions are declared in `protobuf` text format.
+- Transitions are not part of `protobuf` and are provided in `CreateFSM`/`CreateFSMWithState`.
 
-## Spec
+## Features
+
+ - **No runtime surptises** – strong typing and compilation time chechks.
+ - **Easy to change FSM** – add a new state, regenerate FSM and fix compilation errors.
+
+# Example
 
 Schema: `proto/fsm.proto`
 
-Example spec: `examples/simple/fsm.textproto`
+Example FSM config: `examples/simple/fsm.textproto`
 
 ```text
 initial_state: "open"
@@ -23,6 +26,8 @@ states: { name: "read"  next: "close" }
 states: { name: "write" next: "close" }
 states: { name: "close" }
 ```
+
+[FSM](./examples/simple/graph.png)
 
 ## Generate
 
@@ -36,12 +41,6 @@ Or from the example package:
 cd examples/simple
 go generate ./...
 ```
-
-## Restore flow
-
-- Persist `fsm.CurrentState().Key()`.
-- Load it later with `NewState(key)`.
-- Resume with `CreateFSMWithState(restoredState, data, transitions)`.
 
 ## Rust-like behavior
 
@@ -57,14 +56,43 @@ This makes illegal transitions unrepresentable in user transition signatures.
 Example:
 
 ```go
-type Data struct{}
+	type Data struct {
+		count int
+	}
 
-transitions := Transitions[Data]{
-	OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
-		return s.ToRead(), nil
-	},
-}
+	data := &Data{}
 
-next, _ := transitions.OnOpen(context.Background(), Data{}, Open{})
-_ = next
+	transitions := Transitions[*Data]{
+		OnOpen: func(_ context.Context, d *Data, s Open) (ReadWrite, error) {
+			d.count += 1
+			return s.ToRead(), nil
+		},
+		OnRead: func(_ context.Context, d *Data, s Read) (Close, error) {
+			d.count += 1
+			return Close{}, nil
+		},
+		OnWrite: func(_ context.Context, d *Data, s Write) (Close, error) {
+			return Close{}, nil
+		},
+		OnClose: func(_ context.Context, d *Data, s Close) error {
+			d.count += 1
+
+			return nil
+		},
+	}
+
+	fsm, err := CreateFSM(data, transitions)
+	if err != nil {
+		t.Fatalf("CreateFSM: %v", err)
+	}
+
+	final, err := fsm.Run(context.Background())
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, ok := final.(Close); !ok {
+		t.Fatalf("expected Close, got %T", final)
+	}
+
+	fmt.Println("data count:", data.count) // prints 3
 ```

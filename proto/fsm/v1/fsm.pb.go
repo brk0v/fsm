@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v3.21.12
-// source: proto/fsm.proto
+// source: fsm.proto
 
 package fsmpb
 
@@ -31,7 +31,7 @@ type Machine struct {
 
 func (x *Machine) Reset() {
 	*x = Machine{}
-	mi := &file_proto_fsm_proto_msgTypes[0]
+	mi := &file_fsm_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -43,7 +43,7 @@ func (x *Machine) String() string {
 func (*Machine) ProtoMessage() {}
 
 func (x *Machine) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_fsm_proto_msgTypes[0]
+	mi := &file_fsm_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -56,7 +56,7 @@ func (x *Machine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Machine.ProtoReflect.Descriptor instead.
 func (*Machine) Descriptor() ([]byte, []int) {
-	return file_proto_fsm_proto_rawDescGZIP(), []int{0}
+	return file_fsm_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Machine) GetInitialState() string {
@@ -83,7 +83,7 @@ type State struct {
 
 func (x *State) Reset() {
 	*x = State{}
-	mi := &file_proto_fsm_proto_msgTypes[1]
+	mi := &file_fsm_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -95,7 +95,7 @@ func (x *State) String() string {
 func (*State) ProtoMessage() {}
 
 func (x *State) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_fsm_proto_msgTypes[1]
+	mi := &file_fsm_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -108,7 +108,7 @@ func (x *State) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use State.ProtoReflect.Descriptor instead.
 func (*State) Descriptor() ([]byte, []int) {
-	return file_proto_fsm_proto_rawDescGZIP(), []int{1}
+	return file_fsm_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *State) GetName() string {
@@ -125,38 +125,37 @@ func (x *State) GetNext() []string {
 	return nil
 }
 
-var File_proto_fsm_proto protoreflect.FileDescriptor
+var File_fsm_proto protoreflect.FileDescriptor
 
-const file_proto_fsm_proto_rawDesc = "" +
+const file_fsm_proto_rawDesc = "" +
 	"\n" +
-	"\x0fproto/fsm.proto\x12\n" +
-	"gofsm.spec\"Y\n" +
+	"\tfsm.proto\x12\x06fsm.v1\"U\n" +
 	"\aMachine\x12#\n" +
-	"\rinitial_state\x18\x01 \x01(\tR\finitialState\x12)\n" +
-	"\x06states\x18\x02 \x03(\v2\x11.gofsm.spec.StateR\x06states\"/\n" +
+	"\rinitial_state\x18\x01 \x01(\tR\finitialState\x12%\n" +
+	"\x06states\x18\x02 \x03(\v2\r.fsm.v1.StateR\x06states\"/\n" +
 	"\x05State\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04next\x18\x02 \x03(\tR\x04nextB$Z\"github.com/brk0v/gofsm/proto;fsmpbb\x06proto3"
 
 var (
-	file_proto_fsm_proto_rawDescOnce sync.Once
-	file_proto_fsm_proto_rawDescData []byte
+	file_fsm_proto_rawDescOnce sync.Once
+	file_fsm_proto_rawDescData []byte
 )
 
-func file_proto_fsm_proto_rawDescGZIP() []byte {
-	file_proto_fsm_proto_rawDescOnce.Do(func() {
-		file_proto_fsm_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_fsm_proto_rawDesc), len(file_proto_fsm_proto_rawDesc)))
+func file_fsm_proto_rawDescGZIP() []byte {
+	file_fsm_proto_rawDescOnce.Do(func() {
+		file_fsm_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_fsm_proto_rawDesc), len(file_fsm_proto_rawDesc)))
 	})
-	return file_proto_fsm_proto_rawDescData
+	return file_fsm_proto_rawDescData
 }
 
-var file_proto_fsm_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_proto_fsm_proto_goTypes = []any{
-	(*Machine)(nil), // 0: gofsm.spec.Machine
-	(*State)(nil),   // 1: gofsm.spec.State
+var file_fsm_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_fsm_proto_goTypes = []any{
+	(*Machine)(nil), // 0: fsm.v1.Machine
+	(*State)(nil),   // 1: fsm.v1.State
 }
-var file_proto_fsm_proto_depIdxs = []int32{
-	1, // 0: gofsm.spec.Machine.states:type_name -> gofsm.spec.State
+var file_fsm_proto_depIdxs = []int32{
+	1, // 0: fsm.v1.Machine.states:type_name -> fsm.v1.State
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -164,26 +163,26 @@ var file_proto_fsm_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_proto_fsm_proto_init() }
-func file_proto_fsm_proto_init() {
-	if File_proto_fsm_proto != nil {
+func init() { file_fsm_proto_init() }
+func file_fsm_proto_init() {
+	if File_fsm_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_fsm_proto_rawDesc), len(file_proto_fsm_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_fsm_proto_rawDesc), len(file_fsm_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_proto_fsm_proto_goTypes,
-		DependencyIndexes: file_proto_fsm_proto_depIdxs,
-		MessageInfos:      file_proto_fsm_proto_msgTypes,
+		GoTypes:           file_fsm_proto_goTypes,
+		DependencyIndexes: file_fsm_proto_depIdxs,
+		MessageInfos:      file_fsm_proto_msgTypes,
 	}.Build()
-	File_proto_fsm_proto = out.File
-	file_proto_fsm_proto_goTypes = nil
-	file_proto_fsm_proto_depIdxs = nil
+	File_fsm_proto = out.File
+	file_fsm_proto_goTypes = nil
+	file_fsm_proto_depIdxs = nil
 }

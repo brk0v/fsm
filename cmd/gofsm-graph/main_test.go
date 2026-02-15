@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	fsmpb "github.com/brk0v/gofsm/proto"
+	fsmpb "github.com/brk0v/gofsm/proto/fsm/v1"
 )
 
 func TestValidateMachineRejectsUnknownTransitionTarget(t *testing.T) {

@@ -3,6 +3,7 @@ package simple
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -35,6 +36,48 @@ func TestRunFromInitial(t *testing.T) {
 	if _, ok := final.(Close); !ok {
 		t.Fatalf("expected Close, got %T", final)
 	}
+}
+
+func TestRestoreFromStorageState23123(t *testing.T) {
+	type Data struct {
+		count int
+	}
+
+	data := &Data{}
+
+	transitions := Transitions[*Data]{
+		OnOpen: func(_ context.Context, d *Data, s Open) (ReadWrite, error) {
+			d.count += 1
+			return s.ToRead(), nil
+		},
+		OnRead: func(_ context.Context, d *Data, s Read) (Close, error) {
+			d.count += 1
+			return Close{}, nil
+		},
+		OnWrite: func(_ context.Context, d *Data, s Write) (Close, error) {
+			return Close{}, nil
+		},
+		OnClose: func(_ context.Context, d *Data, s Close) error {
+			d.count += 1
+
+			return nil
+		},
+	}
+
+	fsm, err := CreateFSM(data, transitions)
+	if err != nil {
+		t.Fatalf("CreateFSM: %v", err)
+	}
+
+	final, err := fsm.Run(context.Background())
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, ok := final.(Close); !ok {
+		t.Fatalf("expected Close, got %T", final)
+	}
+
+	fmt.Println("data count:", data.count) // prints 3
 }
 
 func TestRestoreFromStorageState(t *testing.T) {

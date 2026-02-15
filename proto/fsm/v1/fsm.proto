@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package gofsm.spec;
+package fsm.v1;
 
 option go_package = "github.com/brk0v/gofsm/proto;fsmpb";
 
