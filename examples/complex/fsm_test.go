@@ -354,6 +354,42 @@ func TestStateToMethods(t *testing.T) {
 	}
 }
 
+func TestPerformRepairQualityCheckCircleThreeTimesThenForward(t *testing.T) {
+	data := &testData{}
+	tr := baseTransitions()
+	backCount := 0
+	tr.OnQualityCheck = func(_ context.Context, d *testData, s QualityCheck) (CustomerConfirmationPerformRepair, error) {
+		d.Trace = append(d.Trace, s.Key())
+		if backCount < 3 {
+			backCount++
+			return s.ToPerformRepair(), nil
+		}
+		return s.ToCustomerConfirmation(), nil
+	}
+
+	fsm, err := CreateFSMWithState(ScheduleRepair{}, data, tr)
+	if err != nil {
+		t.Fatalf("CreateFSMWithState: %v", err)
+	}
+
+	final, err := fsm.Run(context.Background())
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, ok := final.(ClosedResolved); !ok {
+		t.Fatalf("expected ClosedResolved final, got %T", final)
+	}
+	if backCount != 3 {
+		t.Fatalf("expected 3 back transitions to perform_repair, got %d", backCount)
+	}
+
+	trace := strings.Join(data.Trace, ">")
+	want := "schedule_repair>perform_repair>quality_check>perform_repair>quality_check>perform_repair>quality_check>perform_repair>quality_check>customer_confirmation>closed_resolved"
+	if trace != want {
+		t.Fatalf("trace mismatch\\nwant: %s\\n got: %s", want, trace)
+	}
+}
+
 func TestValidateMissingRequiredTransitions(t *testing.T) {
 	cases := []struct {
 		name string
