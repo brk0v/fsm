@@ -7,7 +7,7 @@ import (
 
 func TestRunFromInitial(t *testing.T) {
 	type Data struct{}
-	hooks := Hooks[Data]{
+	transitions := Transitions[Data]{
 		OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
 			return s.ToRead(), nil
 		},
@@ -19,7 +19,7 @@ func TestRunFromInitial(t *testing.T) {
 		},
 	}
 
-	fsm, err := CreateFSM(Data{}, hooks)
+	fsm, err := CreateFSM(Data{}, transitions)
 	if err != nil {
 		t.Fatalf("CreateFSM: %v", err)
 	}
@@ -35,7 +35,7 @@ func TestRunFromInitial(t *testing.T) {
 
 func TestRestoreFromStorageState(t *testing.T) {
 	type Data struct{}
-	hooks := Hooks[Data]{
+	transitions := Transitions[Data]{
 		OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
 			return s.ToWrite(), nil
 		},
@@ -52,7 +52,7 @@ func TestRestoreFromStorageState(t *testing.T) {
 		t.Fatalf("NewState: %v", err)
 	}
 
-	fsm, err := CreateFSMWithState(restored, Data{}, hooks)
+	fsm, err := CreateFSMWithState(restored, Data{}, transitions)
 	if err != nil {
 		t.Fatalf("CreateFSMWithState: %v", err)
 	}
@@ -73,7 +73,7 @@ type testData struct {
 
 func TestDataModifiedOnEveryHookStep(t *testing.T) {
 	data := &testData{}
-	hooks := Hooks[*testData]{
+	transitions := Transitions[*testData]{
 		OnOpen: func(_ context.Context, d *testData, s Open) (ReadWrite, error) {
 			d.Steps++
 			d.Trace += "open>"
@@ -91,7 +91,7 @@ func TestDataModifiedOnEveryHookStep(t *testing.T) {
 		},
 	}
 
-	fsm, err := CreateFSM(data, hooks)
+	fsm, err := CreateFSM(data, transitions)
 	if err != nil {
 		t.Fatalf("CreateFSM: %v", err)
 	}
@@ -105,7 +105,7 @@ func TestDataModifiedOnEveryHookStep(t *testing.T) {
 	}
 
 	if data.Steps != 2 {
-		t.Fatalf("expected 2 hook steps, got %d", data.Steps)
+		t.Fatalf("expected 2 transition steps, got %d", data.Steps)
 	}
 	if data.Trace != "open>read>" {
 		t.Fatalf("expected trace open>read>, got %q", data.Trace)

@@ -5,7 +5,7 @@ Go finite state machine generator with compile-time-verifiable transitions.
 ## Model
 
 - States and transitions are declared in protobuf text format.
-- Hooks are not part of protobuf and are provided in `CreateFSM`/`CreateFSMWithState`.
+- Transitions are not part of protobuf and are provided in `CreateFSM`/`CreateFSMWithState`.
 - Generated code enforces transition types at compile time using per-state types and union interfaces.
 
 ## Spec
@@ -39,30 +39,30 @@ go generate ./...
 
 - Persist `fsm.CurrentState().Key()`.
 - Load it later with `NewState(key)`.
-- Resume with `CreateFSMWithState(restoredState, data, hooks)`.
+- Resume with `CreateFSMWithState(restoredState, data, transitions)`.
 
 ## Rust-like behavior
 
 The generator emits:
 
 - One type per state (`Open`, `Read`, `Write`, `Close`)
-- Typed union interfaces named by destination set (`ReadWrite`, `ReadWriteClose`, etc.), so adding a new transition changes hook return types at compile time
+- Typed union interfaces named by destination set (`ReadWrite`, `ReadWriteClose`, etc.), so adding a new transition changes transition return types at compile time
 - Typed transition helpers on state types (`Open{}.ToRead()`, `Open{}.ToWrite()`, `Read{}.ToClose()`)
 - `Step`/`Run` dispatch with `switch` on concrete state type (similar to `match` over enum variants)
 
-This makes illegal transitions unrepresentable in user hook signatures.
+This makes illegal transitions unrepresentable in user transition signatures.
 
 Example:
 
 ```go
 type Data struct{}
 
-hooks := Hooks[Data]{
+transitions := Transitions[Data]{
 	OnOpen: func(_ context.Context, _ Data, s Open) (ReadWrite, error) {
 		return s.ToRead(), nil
 	},
 }
 
-next, _ := hooks.OnOpen(context.Background(), Data{}, Open{})
+next, _ := transitions.OnOpen(context.Background(), Data{}, Open{})
 _ = next
 ```

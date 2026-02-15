@@ -51,43 +51,43 @@ type ReadWrite interface {
 	isReadWrite()
 }
 
-type Hooks[Data any] struct {
+type Transitions[Data any] struct {
 	OnOpen  func(context.Context, Data, Open) (ReadWrite, error)
 	OnRead  func(context.Context, Data, Read) (Close, error)
 	OnWrite func(context.Context, Data, Write) (Close, error)
 }
 
-func (h Hooks[Data]) Validate() error {
-	if h.OnOpen == nil {
-		return fmt.Errorf("missing hook OnOpen")
+func (t Transitions[Data]) Validate() error {
+	if t.OnOpen == nil {
+		return fmt.Errorf("missing transition OnOpen")
 	}
-	if h.OnRead == nil {
-		return fmt.Errorf("missing hook OnRead")
+	if t.OnRead == nil {
+		return fmt.Errorf("missing transition OnRead")
 	}
-	if h.OnWrite == nil {
-		return fmt.Errorf("missing hook OnWrite")
+	if t.OnWrite == nil {
+		return fmt.Errorf("missing transition OnWrite")
 	}
 	return nil
 }
 
 type FSM[Data any] struct {
-	state state
-	data  Data
-	hooks Hooks[Data]
+	state       state
+	data        Data
+	transitions Transitions[Data]
 }
 
-func CreateFSM[Data any](data Data, hooks Hooks[Data]) (*FSM[Data], error) {
-	return CreateFSMWithState(Open{}, data, hooks)
+func CreateFSM[Data any](data Data, transitions Transitions[Data]) (*FSM[Data], error) {
+	return CreateFSMWithState(Open{}, data, transitions)
 }
 
-func CreateFSMWithState[Data any](start state, data Data, hooks Hooks[Data]) (*FSM[Data], error) {
-	if err := hooks.Validate(); err != nil {
+func CreateFSMWithState[Data any](start state, data Data, transitions Transitions[Data]) (*FSM[Data], error) {
+	if err := transitions.Validate(); err != nil {
 		return nil, err
 	}
 	if !isKnownState(start) {
 		return nil, fmt.Errorf("unknown start state key %q", start.Key())
 	}
-	return &FSM[Data]{state: start, data: data, hooks: hooks}, nil
+	return &FSM[Data]{state: start, data: data, transitions: transitions}, nil
 }
 
 func (f *FSM[Data]) CurrentState() state {
@@ -117,21 +117,21 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 	case Close:
 		return s, true, nil
 	case Open:
-		next, err := f.hooks.OnOpen(ctx, f.data, s)
+		next, err := f.transitions.OnOpen(ctx, f.data, s)
 		if err != nil {
 			return s, false, err
 		}
 		f.state = next
 		return next, false, nil
 	case Read:
-		next, err := f.hooks.OnRead(ctx, f.data, s)
+		next, err := f.transitions.OnRead(ctx, f.data, s)
 		if err != nil {
 			return s, false, err
 		}
 		f.state = next
 		return next, false, nil
 	case Write:
-		next, err := f.hooks.OnWrite(ctx, f.data, s)
+		next, err := f.transitions.OnWrite(ctx, f.data, s)
 		if err != nil {
 			return s, false, err
 		}
