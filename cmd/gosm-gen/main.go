@@ -155,7 +155,7 @@ func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, err
 	unionReturnBy := map[string]string{}
 	for _, st := range nonTerminal {
 		if len(st.NextKeys) > 1 {
-			u := st.TypeName + "Next"
+			u := unionNameForNextKeys(st.NextKeys, statesByKey)
 			unionByState[st.Key] = u
 			unionReturnBy[st.Key] = u
 			for _, nk := range st.NextKeys {
@@ -168,6 +168,7 @@ func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, err
 	}
 
 	for k := range stateToUnions {
+		stateToUnions[k] = uniqueStrings(stateToUnions[k])
 		sort.Strings(stateToUnions[k])
 	}
 
@@ -243,11 +244,16 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString("\n")
 	}
 
+	emittedUnions := map[string]struct{}{}
 	for _, st := range m.NonTerminal {
 		if len(st.NextKeys) <= 1 {
 			continue
 		}
 		u := m.UnionByState[st.Key]
+		if _, exists := emittedUnions[u]; exists {
+			continue
+		}
+		emittedUnions[u] = struct{}{}
 		b.WriteString("type ")
 		b.WriteString(u)
 		b.WriteString(" interface {\n")
@@ -382,6 +388,32 @@ func generate(m machineModel) ([]byte, error) {
 		return nil, fmt.Errorf("format generated source: %w", err)
 	}
 	return formatted, nil
+}
+
+func unionNameForNextKeys(nextKeys []string, statesByKey map[string]stateInfo) string {
+	typeNames := make([]string, 0, len(nextKeys))
+	for _, nk := range nextKeys {
+		typeNames = append(typeNames, statesByKey[nk].TypeName)
+	}
+	sort.Strings(typeNames)
+	name := strings.Join(typeNames, "")
+	if name == "" {
+		return "StateUnion"
+	}
+	return name
+}
+
+func uniqueStrings(in []string) []string {
+	seen := make(map[string]struct{}, len(in))
+	out := make([]string, 0, len(in))
+	for _, v := range in {
+		if _, exists := seen[v]; exists {
+			continue
+		}
+		seen[v] = struct{}{}
+		out = append(out, v)
+	}
+	return out
 }
 
 func toExportedIdent(raw string) string {

@@ -30,29 +30,29 @@ func (Open) ToWrite() Write {
 
 type Read struct{}
 
-func (Read) isState()    {}
-func (Read) Key() string { return "read" }
-func (Read) isOpenNext() {}
+func (Read) isState()     {}
+func (Read) Key() string  { return "read" }
+func (Read) isReadWrite() {}
 func (Read) ToClose() Close {
 	return Close{}
 }
 
 type Write struct{}
 
-func (Write) isState()    {}
-func (Write) Key() string { return "write" }
-func (Write) isOpenNext() {}
+func (Write) isState()     {}
+func (Write) Key() string  { return "write" }
+func (Write) isReadWrite() {}
 func (Write) ToClose() Close {
 	return Close{}
 }
 
-type OpenNext interface {
+type ReadWrite interface {
 	State
-	isOpenNext()
+	isReadWrite()
 }
 
 type Hooks struct {
-	OnOpen  func(context.Context, Open) (OpenNext, error)
+	OnOpen  func(context.Context, Open) (ReadWrite, error)
 	OnRead  func(context.Context, Read) (Close, error)
 	OnWrite func(context.Context, Write) (Close, error)
 }

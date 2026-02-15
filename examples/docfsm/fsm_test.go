@@ -7,7 +7,7 @@ import (
 
 func TestRunFromInitial(t *testing.T) {
 	hooks := Hooks{
-		OnOpen: func(_ context.Context, s Open) (OpenNext, error) {
+		OnOpen: func(_ context.Context, s Open) (ReadWrite, error) {
 			return s.ToRead(), nil
 		},
 		OnRead: func(context.Context, Read) (Close, error) {
@@ -34,7 +34,7 @@ func TestRunFromInitial(t *testing.T) {
 
 func TestRestoreFromStorageState(t *testing.T) {
 	hooks := Hooks{
-		OnOpen: func(_ context.Context, s Open) (OpenNext, error) {
+		OnOpen: func(_ context.Context, s Open) (ReadWrite, error) {
 			return s.ToWrite(), nil
 		},
 		OnRead: func(context.Context, Read) (Close, error) {
