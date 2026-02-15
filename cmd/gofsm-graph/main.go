@@ -5,6 +5,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -24,12 +25,11 @@ func main() {
 	if err != nil {
 		exitErr("load machine", err)
 	}
-
-	states := orderedStates(machine)
-	if len(states) == 0 {
-		exitErr("validate machine", errors.New("machine has no states"))
+	if err := validateMachine(machine); err != nil {
+		exitErr("validate machine", err)
 	}
 
+	states := orderedStates(machine)
 	base := *outBase
 	if base == "" {
 		base = strings.TrimSuffix(*inPath, filepath.Ext(*inPath))
@@ -105,11 +105,54 @@ func orderedStates(m *fsmpb.Machine) []string {
 	return out
 }
 
-func buildDOT(m *fsmpb.Machine, states []string) (string, error) {
-	stateIDs := map[string]string{}
-	for _, s := range states {
-		stateIDs[s] = dotID(s)
+func validateMachine(m *fsmpb.Machine) error {
+	if len(m.GetStates()) == 0 {
+		return errors.New("machine has no states")
 	}
+	if m.GetInitialState() == "" {
+		return errors.New("machine.initial_state is required")
+	}
+
+	declared := make(map[string]struct{}, len(m.GetStates()))
+	for _, st := range m.GetStates() {
+		name := strings.TrimSpace(st.GetName())
+		if name == "" {
+			return errors.New("state.name is required")
+		}
+		if _, exists := declared[name]; exists {
+			return fmt.Errorf("duplicate state.name %q", name)
+		}
+		declared[name] = struct{}{}
+	}
+
+	if _, exists := declared[m.GetInitialState()]; !exists {
+		return fmt.Errorf("initial_state %q is not declared in states", m.GetInitialState())
+	}
+
+	for _, st := range m.GetStates() {
+		for _, nx := range st.GetNext() {
+			next := strings.TrimSpace(nx)
+			if next == "" {
+				return fmt.Errorf("state %q has empty transition target", st.GetName())
+			}
+			if _, exists := declared[next]; !exists {
+				return fmt.Errorf("state %q has transition to unknown state %q", st.GetName(), next)
+			}
+		}
+	}
+	return nil
+}
+
+func buildStateIDs(states []string) map[string]string {
+	ids := make(map[string]string, len(states))
+	for i, state := range states {
+		ids[state] = fmt.Sprintf("s%d", i)
+	}
+	return ids
+}
+
+func buildDOT(m *fsmpb.Machine, states []string) (string, error) {
+	stateIDs := buildStateIDs(states)
 
 	var b strings.Builder
 	b.WriteString("digraph fsm {\n")
@@ -187,19 +230,30 @@ func writeMermaid(path, initial string, m *fsmpb.Machine, states []string) error
 	if err != nil {
 		return err
 	}
-	defer f.Close()
 
-	_, _ = fmt.Fprintln(f, "stateDiagram-v2")
+	if err := writeMermaidTo(f, initial, m, states); err != nil {
+		_ = f.Close()
+		return err
+	}
+	return f.Close()
+}
 
-	ids := map[string]string{}
+func writeMermaidTo(w io.Writer, initial string, m *fsmpb.Machine, states []string) error {
+	if _, err := fmt.Fprintln(w, "stateDiagram-v2"); err != nil {
+		return err
+	}
+
+	ids := buildStateIDs(states)
 	for _, s := range states {
-		id := mermaidStateID(s)
-		ids[s] = id
-		_, _ = fmt.Fprintf(f, "    state %q as %s\n", s, id)
+		if _, err := fmt.Fprintf(w, "    state %q as %s\n", s, ids[s]); err != nil {
+			return err
+		}
 	}
 
 	if initial != "" && ids[initial] != "" {
-		_, _ = fmt.Fprintf(f, "    [*] --> %s\n", ids[initial])
+		if _, err := fmt.Fprintf(w, "    [*] --> %s\n", ids[initial]); err != nil {
+			return err
+		}
 	}
 
 	for _, st := range m.GetStates() {
@@ -219,38 +273,10 @@ func writeMermaid(path, initial string, m *fsmpb.Machine, states []string) error
 			if toID == "" {
 				continue
 			}
-			_, _ = fmt.Fprintf(f, "    %s --> %s\n", fromID, toID)
+			if _, err := fmt.Fprintf(w, "    %s --> %s\n", fromID, toID); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
-}
-
-func mermaidStateID(name string) string {
-	var b strings.Builder
-	for _, r := range name {
-		switch {
-		case (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9'):
-			b.WriteRune(r)
-		case r == '_' || r == '-':
-			b.WriteRune('_')
-		default:
-			b.WriteRune('_')
-		}
-	}
-	if b.Len() == 0 {
-		return "state_unknown"
-	}
-	id := b.String()
-	if id[0] >= '0' && id[0] <= '9' {
-		return "s_" + id
-	}
-	return id
-}
-
-func dotID(name string) string {
-	id := mermaidStateID(name)
-	if id == "state_unknown" {
-		return "state_unknown"
-	}
-	return "n_" + id
 }

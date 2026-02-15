@@ -1,10 +1,10 @@
 stateDiagram-v2
-    state "open" as open
-    state "read" as read
-    state "write" as write
-    state "close" as close
-    [*] --> open
-    open --> read
-    open --> write
-    read --> close
-    write --> close
+    state "open" as s0
+    state "read" as s1
+    state "write" as s2
+    state "close" as s3
+    [*] --> s0
+    s0 --> s1
+    s0 --> s2
+    s1 --> s3
+    s2 --> s3

@@ -10,178 +10,178 @@
 <title>fsm</title>
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-443.88 1954.96,-443.88 1954.96,4 -4,4"/>
 <text text-anchor="middle" x="975.48" y="-424.68" font-family="Helvetica,sans-Serif" font-size="14.00">FSM</text>
-<!-- n_report_issue -->
+<!-- s0 -->
 <g id="node1" class="node">
-<title>n_report_issue</title>
+<title>s0</title>
 <ellipse fill="#ecfdf5" stroke="#166534" cx="109.24" cy="-181.14" rx="65.78" ry="65.78"/>
 <ellipse fill="none" stroke="#166534" cx="109.24" cy="-181.14" rx="69.79" ry="69.79"/>
 <text text-anchor="middle" x="109.24" y="-177.44" font-family="Helvetica,sans-Serif" font-size="14.00">report_issue</text>
 </g>
-<!-- n_triage -->
+<!-- s1 -->
 <g id="node2" class="node">
-<title>n_triage</title>
+<title>s1</title>
 <ellipse fill="none" stroke="#1f2937" cx="251.94" cy="-181.14" rx="37.09" ry="37.09"/>
 <text text-anchor="middle" x="251.94" y="-177.44" font-family="Helvetica,sans-Serif" font-size="14.00">triage</text>
 </g>
-<!-- n_report_issue&#45;&gt;n_triage -->
+<!-- s0&#45;&gt;s1 -->
 <g id="edge1" class="edge">
-<title>n_report_issue&#45;&gt;n_triage</title>
+<title>s0&#45;&gt;s1</title>
 <path fill="none" stroke="#4a4a4a" d="M178.94,-181.14C187.67,-181.14 196.43,-181.14 204.69,-181.14"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="204.85,-184.64 214.85,-181.14 204.85,-177.64 204.85,-184.64"/>
 </g>
-<!-- n_remote_diagnosis -->
+<!-- s2 -->
 <g id="node3" class="node">
-<title>n_remote_diagnosis</title>
+<title>s2</title>
 <ellipse fill="none" stroke="#1f2937" cx="414.67" cy="-278.14" rx="89.88" ry="89.88"/>
 <text text-anchor="middle" x="414.67" y="-274.44" font-family="Helvetica,sans-Serif" font-size="14.00">remote_diagnosis</text>
 </g>
-<!-- n_triage&#45;&gt;n_remote_diagnosis -->
+<!-- s1&#45;&gt;s2 -->
 <g id="edge2" class="edge">
-<title>n_triage&#45;&gt;n_remote_diagnosis</title>
+<title>s1&#45;&gt;s2</title>
 <path fill="none" stroke="#4a4a4a" d="M283.93,-199.85C296.86,-207.65 312.57,-217.13 328.54,-226.77"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="327.05,-229.96 337.42,-232.13 330.67,-223.96 327.05,-229.96"/>
 </g>
-<!-- n_on_site_dispatch -->
+<!-- s3 -->
 <g id="node4" class="node">
-<title>n_on_site_dispatch</title>
+<title>s3</title>
 <ellipse fill="none" stroke="#1f2937" cx="414.67" cy="-85.14" rx="85.29" ry="85.29"/>
 <text text-anchor="middle" x="414.67" y="-81.44" font-family="Helvetica,sans-Serif" font-size="14.00">on_site_dispatch</text>
 </g>
-<!-- n_triage&#45;&gt;n_on_site_dispatch -->
+<!-- s1&#45;&gt;s3 -->
 <g id="edge3" class="edge">
-<title>n_triage&#45;&gt;n_on_site_dispatch</title>
+<title>s1&#45;&gt;s3</title>
 <path fill="none" stroke="#4a4a4a" d="M284.31,-162.4C298.16,-154.13 315.14,-143.99 332.2,-133.8"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="334.32,-136.62 341.11,-128.48 330.73,-130.61 334.32,-136.62"/>
 </g>
-<!-- n_parts_ordering -->
+<!-- s4 -->
 <g id="node5" class="node">
-<title>n_parts_ordering</title>
+<title>s4</title>
 <ellipse fill="none" stroke="#1f2937" cx="617.06" cy="-173.14" rx="76.89" ry="76.89"/>
 <text text-anchor="middle" x="617.06" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">parts_ordering</text>
 </g>
-<!-- n_remote_diagnosis&#45;&gt;n_parts_ordering -->
+<!-- s2&#45;&gt;s4 -->
 <g id="edge4" class="edge">
-<title>n_remote_diagnosis&#45;&gt;n_parts_ordering</title>
+<title>s2&#45;&gt;s4</title>
 <path fill="none" stroke="#4a4a4a" d="M494.58,-236.79C509.46,-229 524.99,-220.86 539.78,-213.11"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="541.65,-216.08 548.88,-208.34 538.4,-209.88 541.65,-216.08"/>
 </g>
-<!-- n_schedule_repair -->
+<!-- s6 -->
 <g id="node7" class="node">
-<title>n_schedule_repair</title>
+<title>s6</title>
 <ellipse fill="none" stroke="#1f2937" cx="995.83" cy="-173.14" rx="81.79" ry="81.79"/>
 <text text-anchor="middle" x="995.83" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">schedule_repair</text>
 </g>
-<!-- n_remote_diagnosis&#45;&gt;n_schedule_repair -->
+<!-- s2&#45;&gt;s6 -->
 <g id="edge5" class="edge">
-<title>n_remote_diagnosis&#45;&gt;n_schedule_repair</title>
+<title>s2&#45;&gt;s6</title>
 <path fill="none" stroke="#4a4a4a" d="M504.05,-288.36C599.18,-296.09 753.58,-299.09 877.94,-256.14 894.26,-250.51 910.32,-241.83 925.07,-232.17"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="927.28,-234.9 933.59,-226.39 923.35,-229.11 927.28,-234.9"/>
 </g>
-<!-- n_closed_unrepairable -->
+<!-- s11 -->
 <g id="node12" class="node">
-<title>n_closed_unrepairable</title>
+<title>s11</title>
 <ellipse fill="none" stroke="#1f2937" cx="1850.22" cy="-316.14" rx="100.98" ry="100.98"/>
 <text text-anchor="middle" x="1850.22" y="-312.44" font-family="Helvetica,sans-Serif" font-size="14.00">closed_unrepairable</text>
 </g>
-<!-- n_remote_diagnosis&#45;&gt;n_closed_unrepairable -->
+<!-- s2&#45;&gt;s11 -->
 <g id="edge6" class="edge">
-<title>n_remote_diagnosis&#45;&gt;n_closed_unrepairable</title>
+<title>s2&#45;&gt;s11</title>
 <path fill="none" stroke="#4a4a4a" d="M502.64,-296.45C515.25,-298.65 528.11,-300.64 540.37,-302.14 656.33,-316.33 686.02,-316.14 802.85,-316.14 802.85,-316.14 802.85,-316.14 1377.55,-316.14 1501.4,-316.14 1643.53,-316.14 1739.12,-316.14"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1739.38,-319.64 1749.38,-316.14 1739.38,-312.64 1739.38,-319.64"/>
 </g>
-<!-- n_on_site_dispatch&#45;&gt;n_parts_ordering -->
+<!-- s3&#45;&gt;s4 -->
 <g id="edge7" class="edge">
-<title>n_on_site_dispatch&#45;&gt;n_parts_ordering</title>
+<title>s3&#45;&gt;s4</title>
 <path fill="none" stroke="#4a4a4a" d="M492.86,-119.04C507.33,-125.39 522.48,-132.05 537.01,-138.43"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="535.89,-141.76 546.45,-142.57 538.7,-135.35 535.89,-141.76"/>
 </g>
-<!-- n_on_site_dispatch&#45;&gt;n_schedule_repair -->
+<!-- s3&#45;&gt;s6 -->
 <g id="edge8" class="edge">
-<title>n_on_site_dispatch&#45;&gt;n_schedule_repair</title>
+<title>s3&#45;&gt;s6</title>
 <path fill="none" stroke="#4a4a4a" d="M499.11,-71.28C593.61,-58.91 750.96,-48.5 877.94,-90.14 894.35,-95.52 910.45,-104.08 925.2,-113.71"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="923.48,-116.77 933.73,-119.48 927.41,-110.97 923.48,-116.77"/>
 </g>
-<!-- n_wait_for_parts -->
+<!-- s5 -->
 <g id="node6" class="node">
-<title>n_wait_for_parts</title>
+<title>s5</title>
 <ellipse fill="none" stroke="#1f2937" cx="803.85" cy="-173.14" rx="74.19" ry="74.19"/>
 <text text-anchor="middle" x="803.85" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">wait_for_parts</text>
 </g>
-<!-- n_parts_ordering&#45;&gt;n_wait_for_parts -->
+<!-- s4&#45;&gt;s5 -->
 <g id="edge9" class="edge">
-<title>n_parts_ordering&#45;&gt;n_wait_for_parts</title>
+<title>s4&#45;&gt;s5</title>
 <path fill="none" stroke="#4a4a4a" d="M693.49,-166.49C702.09,-166.39 710.9,-166.37 719.61,-166.42"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="719.72,-169.92 729.75,-166.53 719.79,-162.92 719.72,-169.92"/>
 </g>
-<!-- n_wait_for_parts&#45;&gt;n_parts_ordering -->
+<!-- s5&#45;&gt;s4 -->
 <g id="edge10" class="edge">
-<title>n_wait_for_parts&#45;&gt;n_parts_ordering</title>
+<title>s5&#45;&gt;s4</title>
 <path fill="none" stroke="#4a4a4a" d="M729.75,-179.76C721.18,-179.88 712.38,-179.92 703.66,-179.88"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="703.51,-176.37 693.49,-179.79 703.46,-183.37 703.51,-176.37"/>
 </g>
-<!-- n_wait_for_parts&#45;&gt;n_schedule_repair -->
+<!-- s5&#45;&gt;s6 -->
 <g id="edge11" class="edge">
-<title>n_wait_for_parts&#45;&gt;n_schedule_repair</title>
+<title>s5&#45;&gt;s6</title>
 <path fill="none" stroke="#4a4a4a" d="M878.03,-173.14C886.44,-173.14 895.1,-173.14 903.71,-173.14"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="903.79,-176.64 913.79,-173.14 903.79,-169.64 903.79,-176.64"/>
 </g>
-<!-- n_perform_repair -->
+<!-- s7 -->
 <g id="node8" class="node">
-<title>n_perform_repair</title>
+<title>s7</title>
 <ellipse fill="none" stroke="#1f2937" cx="1191.07" cy="-173.14" rx="77.19" ry="77.19"/>
 <text text-anchor="middle" x="1191.07" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">perform_repair</text>
 </g>
-<!-- n_schedule_repair&#45;&gt;n_perform_repair -->
+<!-- s6&#45;&gt;s7 -->
 <g id="edge12" class="edge">
-<title>n_schedule_repair&#45;&gt;n_perform_repair</title>
+<title>s6&#45;&gt;s7</title>
 <path fill="none" stroke="#4a4a4a" d="M1077.94,-173.14C1086.31,-173.14 1094.84,-173.14 1103.27,-173.14"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1103.49,-176.64 1113.49,-173.14 1103.49,-169.64 1103.49,-176.64"/>
 </g>
-<!-- n_quality_check -->
+<!-- s8 -->
 <g id="node9" class="node">
-<title>n_quality_check</title>
+<title>s8</title>
 <ellipse fill="none" stroke="#1f2937" cx="1376.55" cy="-173.14" rx="72.29" ry="72.29"/>
 <text text-anchor="middle" x="1376.55" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">quality_check</text>
 </g>
-<!-- n_perform_repair&#45;&gt;n_quality_check -->
+<!-- s7&#45;&gt;s8 -->
 <g id="edge13" class="edge">
-<title>n_perform_repair&#45;&gt;n_quality_check</title>
+<title>s7&#45;&gt;s8</title>
 <path fill="none" stroke="#4a4a4a" d="M1268.29,-166.48C1276.92,-166.38 1285.75,-166.37 1294.44,-166.43"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1294.53,-169.93 1304.57,-166.55 1294.61,-162.93 1294.53,-169.93"/>
 </g>
-<!-- n_quality_check&#45;&gt;n_perform_repair -->
+<!-- s8&#45;&gt;s7 -->
 <g id="edge14" class="edge">
-<title>n_quality_check&#45;&gt;n_perform_repair</title>
+<title>s8&#45;&gt;s7</title>
 <path fill="none" stroke="#4a4a4a" d="M1304.57,-179.74C1296.02,-179.87 1287.22,-179.92 1278.49,-179.88"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1278.31,-176.38 1268.29,-179.81 1278.26,-183.38 1278.31,-176.38"/>
 </g>
-<!-- n_customer_confirmation -->
+<!-- s9 -->
 <g id="node10" class="node">
-<title>n_customer_confirmation</title>
+<title>s9</title>
 <ellipse fill="none" stroke="#1f2937" cx="1599.09" cy="-173.14" rx="114.28" ry="114.28"/>
 <text text-anchor="middle" x="1599.09" y="-169.44" font-family="Helvetica,sans-Serif" font-size="14.00">customer_confirmation</text>
 </g>
-<!-- n_quality_check&#45;&gt;n_customer_confirmation -->
+<!-- s8&#45;&gt;s9 -->
 <g id="edge15" class="edge">
-<title>n_quality_check&#45;&gt;n_customer_confirmation</title>
+<title>s8&#45;&gt;s9</title>
 <path fill="none" stroke="#4a4a4a" d="M1448.85,-173.14C1457.08,-173.14 1465.65,-173.14 1474.32,-173.14"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1474.55,-176.64 1484.55,-173.14 1474.55,-169.64 1474.55,-176.64"/>
 </g>
-<!-- n_closed_resolved -->
+<!-- s10 -->
 <g id="node11" class="node">
-<title>n_closed_resolved</title>
+<title>s10</title>
 <ellipse fill="none" stroke="#1f2937" cx="1850.22" cy="-115.14" rx="81.79" ry="81.79"/>
 <text text-anchor="middle" x="1850.22" y="-111.44" font-family="Helvetica,sans-Serif" font-size="14.00">closed_resolved</text>
 </g>
-<!-- n_customer_confirmation&#45;&gt;n_closed_resolved -->
+<!-- s9&#45;&gt;s10 -->
 <g id="edge16" class="edge">
-<title>n_customer_confirmation&#45;&gt;n_closed_resolved</title>
+<title>s9&#45;&gt;s10</title>
 <path fill="none" stroke="#4a4a4a" d="M1710.81,-147.37C1727.38,-143.51 1744.29,-139.57 1760.33,-135.84"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1761.25,-139.22 1770.2,-133.54 1759.66,-132.4 1761.25,-139.22"/>
 </g>
-<!-- n_customer_confirmation&#45;&gt;n_closed_unrepairable -->
+<!-- s9&#45;&gt;s11 -->
 <g id="edge17" class="edge">
-<title>n_customer_confirmation&#45;&gt;n_closed_unrepairable</title>
+<title>s9&#45;&gt;s11</title>
 <path fill="none" stroke="#4a4a4a" d="M1698.55,-229.66C1716.67,-240.06 1735.56,-250.9 1753.59,-261.25"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="1751.95,-264.35 1762.36,-266.29 1755.43,-258.27 1751.95,-264.35"/>
 </g>
@@ -190,9 +190,9 @@
 <title>__start</title>
 <ellipse fill="#1f2937" stroke="#1f2937" cx="1.8" cy="-181.14" rx="1.8" ry="1.8"/>
 </g>
-<!-- __start&#45;&gt;n_report_issue -->
+<!-- __start&#45;&gt;s0 -->
 <g id="edge18" class="edge">
-<title>__start&#45;&gt;n_report_issue</title>
+<title>__start&#45;&gt;s0</title>
 <path fill="none" stroke="#4a4a4a" d="M3.98,-181.14C7.25,-181.14 16.97,-181.14 29.24,-181.14"/>
 <polygon fill="#4a4a4a" stroke="#4a4a4a" points="29.55,-184.64 39.55,-181.14 29.55,-177.64 29.55,-184.64"/>
 </g>

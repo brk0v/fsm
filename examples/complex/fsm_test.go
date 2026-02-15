@@ -179,7 +179,7 @@ func TestBeforeHookErrorBlocksTransition(t *testing.T) {
 	}
 }
 
-func TestTransitionErrorAfterBeforeHook(t *testing.T) {
+func TestTransitionErrorSkipsBeforeHook(t *testing.T) {
 	data := &testData{}
 	tr := baseTransitions()
 	boom := errors.New("on-failed")
@@ -207,7 +207,7 @@ func TestTransitionErrorAfterBeforeHook(t *testing.T) {
 	if _, ok := next.(ReportIssue); !ok {
 		t.Fatalf("expected returned state ReportIssue on error, got %T", next)
 	}
-	if strings.Join(data.Trace, ">") != "report_issue>before-triage" {
+	if strings.Join(data.Trace, ">") != "report_issue" {
 		t.Fatalf("unexpected trace: %v", data.Trace)
 	}
 }

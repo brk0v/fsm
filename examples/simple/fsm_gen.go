@@ -116,6 +116,9 @@ func CreateFSMWithState[Data any](start state, data Data, transitions Transition
 	if err := transitions.Validate(); err != nil {
 		return nil, err
 	}
+	if start == nil {
+		return nil, fmt.Errorf("start state is nil")
+	}
 	if !isKnownState(start) {
 		return nil, fmt.Errorf("unknown start state key %q", start.Key())
 	}
@@ -151,31 +154,31 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		return s, true, err
 	case Open:
 		next, err := f.transitions.OnOpen(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case Read:
 		next, err := f.transitions.OnRead(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case Write:
 		next, err := f.transitions.OnWrite(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil

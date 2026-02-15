@@ -304,6 +304,9 @@ func CreateFSMWithState[Data any](start state, data Data, transitions Transition
 	if err := transitions.Validate(); err != nil {
 		return nil, err
 	}
+	if start == nil {
+		return nil, fmt.Errorf("start state is nil")
+	}
 	if !isKnownState(start) {
 		return nil, fmt.Errorf("unknown start state key %q", start.Key())
 	}
@@ -342,101 +345,101 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		return s, true, err
 	case CustomerConfirmation:
 		next, err := f.transitions.OnCustomerConfirmation(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case OnSiteDispatch:
 		next, err := f.transitions.OnOnSiteDispatch(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case PartsOrdering:
 		next, err := f.transitions.OnPartsOrdering(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case PerformRepair:
 		next, err := f.transitions.OnPerformRepair(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case QualityCheck:
 		next, err := f.transitions.OnQualityCheck(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case RemoteDiagnosis:
 		next, err := f.transitions.OnRemoteDiagnosis(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case ReportIssue:
 		next, err := f.transitions.OnReportIssue(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case ScheduleRepair:
 		next, err := f.transitions.OnScheduleRepair(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case Triage:
 		next, err := f.transitions.OnTriage(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
 	case WaitForParts:
 		next, err := f.transitions.OnWaitForParts(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
 		if err != nil {
 			return s, false, err
+		}
+		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
+			return s, false, beforeErr
 		}
 		f.state = next
 		return next, false, nil
