@@ -206,6 +206,9 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\tisState()\n")
 	b.WriteString("\tKey() string\n")
 	b.WriteString("}\n\n")
+	b.WriteString("func noopBefore[Data any](_ context.Context, _ Data) error {\n")
+	b.WriteString("\treturn nil\n")
+	b.WriteString("}\n\n")
 
 	for _, st := range m.States {
 		b.WriteString("type ")
@@ -323,9 +326,7 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString(" == nil {\n")
 		b.WriteString("\t\tt.Before")
 		b.WriteString(st.TypeName)
-		b.WriteString(" = func(_ context.Context, _ Data) error {\n")
-		b.WriteString("\t\t\treturn nil\n")
-		b.WriteString("\t\t}\n")
+		b.WriteString(" = noopBefore[Data]\n")
 		b.WriteString("\t}\n")
 	}
 	b.WriteString("}\n\n")

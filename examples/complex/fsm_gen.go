@@ -12,6 +12,10 @@ type state interface {
 	Key() string
 }
 
+func noopBefore[Data any](_ context.Context, _ Data) error {
+	return nil
+}
+
 type ClosedResolved struct{}
 
 func (ClosedResolved) isState()                            {}
@@ -228,64 +232,40 @@ func (t Transitions[Data]) Validate() error {
 
 func (t *Transitions[Data]) setDefaults() {
 	if t.BeforeClosedResolved == nil {
-		t.BeforeClosedResolved = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeClosedResolved = noopBefore[Data]
 	}
 	if t.BeforeClosedUnrepairable == nil {
-		t.BeforeClosedUnrepairable = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeClosedUnrepairable = noopBefore[Data]
 	}
 	if t.BeforeCustomerConfirmation == nil {
-		t.BeforeCustomerConfirmation = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeCustomerConfirmation = noopBefore[Data]
 	}
 	if t.BeforeOnSiteDispatch == nil {
-		t.BeforeOnSiteDispatch = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeOnSiteDispatch = noopBefore[Data]
 	}
 	if t.BeforePartsOrdering == nil {
-		t.BeforePartsOrdering = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforePartsOrdering = noopBefore[Data]
 	}
 	if t.BeforePerformRepair == nil {
-		t.BeforePerformRepair = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforePerformRepair = noopBefore[Data]
 	}
 	if t.BeforeQualityCheck == nil {
-		t.BeforeQualityCheck = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeQualityCheck = noopBefore[Data]
 	}
 	if t.BeforeRemoteDiagnosis == nil {
-		t.BeforeRemoteDiagnosis = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeRemoteDiagnosis = noopBefore[Data]
 	}
 	if t.BeforeReportIssue == nil {
-		t.BeforeReportIssue = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeReportIssue = noopBefore[Data]
 	}
 	if t.BeforeScheduleRepair == nil {
-		t.BeforeScheduleRepair = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeScheduleRepair = noopBefore[Data]
 	}
 	if t.BeforeTriage == nil {
-		t.BeforeTriage = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeTriage = noopBefore[Data]
 	}
 	if t.BeforeWaitForParts == nil {
-		t.BeforeWaitForParts = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeWaitForParts = noopBefore[Data]
 	}
 }
 

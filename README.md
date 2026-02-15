@@ -14,7 +14,7 @@ Go finite state machine generator with compile-time-verifiable transitions.
 
 Schema: `proto/fsm.proto`
 
-Example spec: `examples/docfsm/machine.textproto`
+Example spec: `examples/simple/fsm.textproto`
 
 ```text
 initial_state: "open"
@@ -27,13 +27,13 @@ states: { name: "close" }
 ## Generate
 
 ```bash
-go run ./cmd/gofsm-gen-fsm -in examples/docfsm/machine.textproto -out examples/docfsm/fsm_gen.go -pkg docfsm
+go run ./cmd/gofsm-gen-fsm -in examples/simple/fsm.textproto -out examples/simple/fsm_gen.go -pkg simple
 ```
 
 Or from the example package:
 
 ```bash
-cd examples/docfsm
+cd examples/simple
 go generate ./...
 ```
 

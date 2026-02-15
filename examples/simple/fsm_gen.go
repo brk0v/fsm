@@ -12,6 +12,10 @@ type state interface {
 	Key() string
 }
 
+func noopBefore[Data any](_ context.Context, _ Data) error {
+	return nil
+}
+
 type Close struct{}
 
 func (Close) isState()    {}
@@ -80,24 +84,16 @@ func (t Transitions[Data]) Validate() error {
 
 func (t *Transitions[Data]) setDefaults() {
 	if t.BeforeClose == nil {
-		t.BeforeClose = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeClose = noopBefore[Data]
 	}
 	if t.BeforeOpen == nil {
-		t.BeforeOpen = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeOpen = noopBefore[Data]
 	}
 	if t.BeforeRead == nil {
-		t.BeforeRead = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeRead = noopBefore[Data]
 	}
 	if t.BeforeWrite == nil {
-		t.BeforeWrite = func(_ context.Context, _ Data) error {
-			return nil
-		}
+		t.BeforeWrite = noopBefore[Data]
 	}
 }
 
