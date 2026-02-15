@@ -12,10 +12,6 @@ type State interface {
 	Key() string
 }
 
-func noopBefore[Data any](_ context.Context, _ Data) error {
-	return nil
-}
-
 type ClosedResolved struct{}
 
 func (ClosedResolved) isState()                            {}
@@ -164,30 +160,18 @@ type OnSiteDispatchRemoteDiagnosis interface {
 }
 
 type Transitions[Data any] struct {
-	OnCustomerConfirmation     func(context.Context, Data, CustomerConfirmation) (ClosedResolvedClosedUnrepairable, error)
-	OnOnSiteDispatch           func(context.Context, Data, OnSiteDispatch) (PartsOrderingScheduleRepair, error)
-	OnPartsOrdering            func(context.Context, Data, PartsOrdering) (WaitForParts, error)
-	OnPerformRepair            func(context.Context, Data, PerformRepair) (QualityCheck, error)
-	OnQualityCheck             func(context.Context, Data, QualityCheck) (CustomerConfirmationPerformRepair, error)
-	OnRemoteDiagnosis          func(context.Context, Data, RemoteDiagnosis) (ClosedUnrepairablePartsOrderingScheduleRepair, error)
-	OnReportIssue              func(context.Context, Data, ReportIssue) (Triage, error)
-	OnScheduleRepair           func(context.Context, Data, ScheduleRepair) (PerformRepair, error)
-	OnTriage                   func(context.Context, Data, Triage) (OnSiteDispatchRemoteDiagnosis, error)
-	OnWaitForParts             func(context.Context, Data, WaitForParts) (PartsOrderingScheduleRepair, error)
-	OnClosedResolved           func(context.Context, Data, ClosedResolved) error
-	OnClosedUnrepairable       func(context.Context, Data, ClosedUnrepairable) error
-	BeforeClosedResolved       func(context.Context, Data) error
-	BeforeClosedUnrepairable   func(context.Context, Data) error
-	BeforeCustomerConfirmation func(context.Context, Data) error
-	BeforeOnSiteDispatch       func(context.Context, Data) error
-	BeforePartsOrdering        func(context.Context, Data) error
-	BeforePerformRepair        func(context.Context, Data) error
-	BeforeQualityCheck         func(context.Context, Data) error
-	BeforeRemoteDiagnosis      func(context.Context, Data) error
-	BeforeReportIssue          func(context.Context, Data) error
-	BeforeScheduleRepair       func(context.Context, Data) error
-	BeforeTriage               func(context.Context, Data) error
-	BeforeWaitForParts         func(context.Context, Data) error
+	OnCustomerConfirmation func(context.Context, Data, CustomerConfirmation) (ClosedResolvedClosedUnrepairable, error)
+	OnOnSiteDispatch       func(context.Context, Data, OnSiteDispatch) (PartsOrderingScheduleRepair, error)
+	OnPartsOrdering        func(context.Context, Data, PartsOrdering) (WaitForParts, error)
+	OnPerformRepair        func(context.Context, Data, PerformRepair) (QualityCheck, error)
+	OnQualityCheck         func(context.Context, Data, QualityCheck) (CustomerConfirmationPerformRepair, error)
+	OnRemoteDiagnosis      func(context.Context, Data, RemoteDiagnosis) (ClosedUnrepairablePartsOrderingScheduleRepair, error)
+	OnReportIssue          func(context.Context, Data, ReportIssue) (Triage, error)
+	OnScheduleRepair       func(context.Context, Data, ScheduleRepair) (PerformRepair, error)
+	OnTriage               func(context.Context, Data, Triage) (OnSiteDispatchRemoteDiagnosis, error)
+	OnWaitForParts         func(context.Context, Data, WaitForParts) (PartsOrderingScheduleRepair, error)
+	OnClosedResolved       func(context.Context, Data, ClosedResolved) error
+	OnClosedUnrepairable   func(context.Context, Data, ClosedUnrepairable) error
 }
 
 func (t Transitions[Data]) Validate() error {
@@ -230,45 +214,6 @@ func (t Transitions[Data]) Validate() error {
 	return nil
 }
 
-func (t *Transitions[Data]) setDefaults() {
-	if t.BeforeClosedResolved == nil {
-		t.BeforeClosedResolved = noopBefore[Data]
-	}
-	if t.BeforeClosedUnrepairable == nil {
-		t.BeforeClosedUnrepairable = noopBefore[Data]
-	}
-	if t.BeforeCustomerConfirmation == nil {
-		t.BeforeCustomerConfirmation = noopBefore[Data]
-	}
-	if t.BeforeOnSiteDispatch == nil {
-		t.BeforeOnSiteDispatch = noopBefore[Data]
-	}
-	if t.BeforePartsOrdering == nil {
-		t.BeforePartsOrdering = noopBefore[Data]
-	}
-	if t.BeforePerformRepair == nil {
-		t.BeforePerformRepair = noopBefore[Data]
-	}
-	if t.BeforeQualityCheck == nil {
-		t.BeforeQualityCheck = noopBefore[Data]
-	}
-	if t.BeforeRemoteDiagnosis == nil {
-		t.BeforeRemoteDiagnosis = noopBefore[Data]
-	}
-	if t.BeforeReportIssue == nil {
-		t.BeforeReportIssue = noopBefore[Data]
-	}
-	if t.BeforeScheduleRepair == nil {
-		t.BeforeScheduleRepair = noopBefore[Data]
-	}
-	if t.BeforeTriage == nil {
-		t.BeforeTriage = noopBefore[Data]
-	}
-	if t.BeforeWaitForParts == nil {
-		t.BeforeWaitForParts = noopBefore[Data]
-	}
-}
-
 type FSM[Data any] struct {
 	state       State
 	data        Data
@@ -280,7 +225,6 @@ func CreateFSM[Data any](data Data, transitions Transitions[Data]) (*FSM[Data], 
 }
 
 func CreateFSMWithState[Data any](start State, data Data, transitions Transitions[Data]) (*FSM[Data], error) {
-	transitions.setDefaults()
 	if err := transitions.Validate(); err != nil {
 		return nil, err
 	}
@@ -328,8 +272,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -338,8 +282,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -348,8 +292,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -358,8 +302,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -368,8 +312,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -378,8 +322,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -388,8 +332,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -398,8 +342,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -408,8 +352,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -418,44 +362,13 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
 	default:
 		return f.state, false, fmt.Errorf("unhandled state type %T", f.state)
-	}
-}
-
-func (f *FSM[Data]) beforeTransition(ctx context.Context, next State) error {
-	switch n := next.(type) {
-	case ClosedResolved:
-		return f.transitions.BeforeClosedResolved(ctx, f.data)
-	case ClosedUnrepairable:
-		return f.transitions.BeforeClosedUnrepairable(ctx, f.data)
-	case CustomerConfirmation:
-		return f.transitions.BeforeCustomerConfirmation(ctx, f.data)
-	case OnSiteDispatch:
-		return f.transitions.BeforeOnSiteDispatch(ctx, f.data)
-	case PartsOrdering:
-		return f.transitions.BeforePartsOrdering(ctx, f.data)
-	case PerformRepair:
-		return f.transitions.BeforePerformRepair(ctx, f.data)
-	case QualityCheck:
-		return f.transitions.BeforeQualityCheck(ctx, f.data)
-	case RemoteDiagnosis:
-		return f.transitions.BeforeRemoteDiagnosis(ctx, f.data)
-	case ReportIssue:
-		return f.transitions.BeforeReportIssue(ctx, f.data)
-	case ScheduleRepair:
-		return f.transitions.BeforeScheduleRepair(ctx, f.data)
-	case Triage:
-		return f.transitions.BeforeTriage(ctx, f.data)
-	case WaitForParts:
-		return f.transitions.BeforeWaitForParts(ctx, f.data)
-	default:
-		return fmt.Errorf("unhandled transition target type %T", n)
 	}
 }
 

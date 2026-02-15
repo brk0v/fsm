@@ -206,10 +206,6 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\tisState()\n")
 	b.WriteString("\tKey() string\n")
 	b.WriteString("}\n\n")
-	b.WriteString("func noopBefore[Data any](_ context.Context, _ Data) error {\n")
-	b.WriteString("\treturn nil\n")
-	b.WriteString("}\n\n")
-
 	for _, st := range m.States {
 		b.WriteString("type ")
 		b.WriteString(st.TypeName)
@@ -287,11 +283,6 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString(st.TypeName)
 		b.WriteString(") error\n")
 	}
-	for _, st := range m.States {
-		b.WriteString("\tBefore")
-		b.WriteString(st.TypeName)
-		b.WriteString(" func(context.Context, Data) error\n")
-	}
 	b.WriteString("}\n\n")
 
 	b.WriteString("func (t Transitions[Data]) Validate() error {\n")
@@ -319,18 +310,6 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("\treturn nil\n")
 	b.WriteString("}\n\n")
 
-	b.WriteString("func (t *Transitions[Data]) setDefaults() {\n")
-	for _, st := range m.States {
-		b.WriteString("\tif t.Before")
-		b.WriteString(st.TypeName)
-		b.WriteString(" == nil {\n")
-		b.WriteString("\t\tt.Before")
-		b.WriteString(st.TypeName)
-		b.WriteString(" = noopBefore[Data]\n")
-		b.WriteString("\t}\n")
-	}
-	b.WriteString("}\n\n")
-
 	b.WriteString("type FSM[Data any] struct {\n")
 	b.WriteString("\tstate State\n")
 	b.WriteString("\tdata Data\n")
@@ -344,7 +323,6 @@ func generate(m machineModel) ([]byte, error) {
 	b.WriteString("}\n\n")
 
 	b.WriteString("func CreateFSMWithState[Data any](start State, data Data, transitions Transitions[Data]) (*FSM[Data], error) {\n")
-	b.WriteString("\ttransitions.setDefaults()\n")
 	b.WriteString("\tif err := transitions.Validate(); err != nil {\n")
 	b.WriteString("\t\treturn nil, err\n")
 	b.WriteString("\t}\n")
@@ -397,29 +375,14 @@ func generate(m machineModel) ([]byte, error) {
 		b.WriteString("\t\tif err != nil {\n")
 		b.WriteString("\t\t\treturn s, false, err\n")
 		b.WriteString("\t\t}\n")
-		b.WriteString("\t\tif beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {\n")
-		b.WriteString("\t\t\treturn s, false, beforeErr\n")
+		b.WriteString("\t\tif !isKnownState(next) {\n")
+		b.WriteString("\t\t\treturn s, false, fmt.Errorf(\"unhandled transition target type %T\", next)\n")
 		b.WriteString("\t\t}\n")
 		b.WriteString("\t\tf.state = next\n")
 		b.WriteString("\t\treturn next, false, nil\n")
 	}
 	b.WriteString("\tdefault:\n")
 	b.WriteString("\t\treturn f.state, false, fmt.Errorf(\"unhandled state type %T\", f.state)\n")
-	b.WriteString("\t}\n")
-	b.WriteString("}\n\n")
-
-	b.WriteString("func (f *FSM[Data]) beforeTransition(ctx context.Context, next State) error {\n")
-	b.WriteString("\tswitch n := next.(type) {\n")
-	for _, st := range m.States {
-		b.WriteString("\tcase ")
-		b.WriteString(st.TypeName)
-		b.WriteString(":\n")
-		b.WriteString("\t\treturn f.transitions.Before")
-		b.WriteString(st.TypeName)
-		b.WriteString("(ctx, f.data)\n")
-	}
-	b.WriteString("\tdefault:\n")
-	b.WriteString("\t\treturn fmt.Errorf(\"unhandled transition target type %T\", n)\n")
 	b.WriteString("\t}\n")
 	b.WriteString("}\n\n")
 

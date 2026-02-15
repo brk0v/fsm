@@ -53,7 +53,6 @@ The generator emits:
 - `Step`/`Run` dispatch with `switch` on concrete state type (similar to `match` over enum variants)
 
 This makes illegal transitions unrepresentable in user transition signatures.
-Before hooks run before entering the destination state.
 
 Example:
 

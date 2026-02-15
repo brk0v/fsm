@@ -124,72 +124,13 @@ func TestRunFromRestoredStateToOtherFinal(t *testing.T) {
 	}
 }
 
-func TestBeforeHookRunsBeforeStateChange(t *testing.T) {
-	data := &testData{}
-	tr := baseTransitions()
-	tr.BeforeTriage = func(_ context.Context, d *testData) error {
-		d.Trace = append(d.Trace, "before-triage")
-		return nil
-	}
-
-	fsm, err := CreateFSM(data, tr)
-	if err != nil {
-		t.Fatalf("CreateFSM: %v", err)
-	}
-
-	next, done, err := fsm.Step(context.Background())
-	if err != nil {
-		t.Fatalf("Step: %v", err)
-	}
-	if done {
-		t.Fatalf("unexpected done=true")
-	}
-	if _, ok := next.(Triage); !ok {
-		t.Fatalf("expected next Triage, got %T", next)
-	}
-	trace := strings.Join(data.Trace, ">")
-	if trace != "report_issue>before-triage" {
-		t.Fatalf("unexpected trace order: %s", trace)
-	}
-}
-
-func TestBeforeHookErrorBlocksTransition(t *testing.T) {
-	data := &testData{}
-	tr := baseTransitions()
-	boom := errors.New("before-failed")
-	tr.BeforeTriage = func(context.Context, *testData) error { return boom }
-
-	fsm, err := CreateFSM(data, tr)
-	if err != nil {
-		t.Fatalf("CreateFSM: %v", err)
-	}
-
-	next, done, err := fsm.Step(context.Background())
-	if !errors.Is(err, boom) {
-		t.Fatalf("expected before error, got %v", err)
-	}
-	if done {
-		t.Fatalf("unexpected done=true")
-	}
-	if _, ok := next.(ReportIssue); !ok {
-		t.Fatalf("expected state to stay ReportIssue, got %T", next)
-	}
-	if _, ok := fsm.CurrentState().(ReportIssue); !ok {
-		t.Fatalf("fsm state should remain ReportIssue, got %T", fsm.CurrentState())
-	}
-}
-
-func TestTransitionErrorSkipsBeforeHook(t *testing.T) {
+func TestTransitionErrorKeepsCurrentState(t *testing.T) {
 	data := &testData{}
 	tr := baseTransitions()
 	boom := errors.New("on-failed")
 	tr.OnReportIssue = func(_ context.Context, d *testData, s ReportIssue) (Triage, error) {
 		d.Trace = append(d.Trace, s.Key())
 		return s.ToTriage(), boom
-	}
-	tr.BeforeTriage = func(_ context.Context, d *testData) error {
-		d.Trace = append(d.Trace, "before-triage")
-		return nil
 	}
 
 	fsm, err := CreateFSM(data, tr)
@@ -444,64 +385,6 @@ func TestNewStateAllKnownKeys(t *testing.T) {
 		}
 		if st.Key() != key {
 			t.Fatalf("NewState(%q) key mismatch: got %q", key, st.Key())
-		}
-	}
-}
-
-func TestBeforeTransitionAllTargets(t *testing.T) {
-	data := &testData{}
-	called := map[string]int{}
-	mark := func(name string) func(context.Context, *testData) error {
-		return func(_ context.Context, _ *testData) error {
-			called[name]++
-			return nil
-		}
-	}
-	f := &FSM[*testData]{
-		data: data,
-		transitions: Transitions[*testData]{
-			BeforeClosedResolved:       mark("closed_resolved"),
-			BeforeClosedUnrepairable:   mark("closed_unrepairable"),
-			BeforeCustomerConfirmation: mark("customer_confirmation"),
-			BeforeOnSiteDispatch:       mark("on_site_dispatch"),
-			BeforePartsOrdering:        mark("parts_ordering"),
-			BeforePerformRepair:        mark("perform_repair"),
-			BeforeQualityCheck:         mark("quality_check"),
-			BeforeRemoteDiagnosis:      mark("remote_diagnosis"),
-			BeforeReportIssue:          mark("report_issue"),
-			BeforeScheduleRepair:       mark("schedule_repair"),
-			BeforeTriage:               mark("triage"),
-			BeforeWaitForParts:         mark("wait_for_parts"),
-		},
-	}
-
-	targets := []State{
-		ClosedResolved{},
-		ClosedUnrepairable{},
-		CustomerConfirmation{},
-		OnSiteDispatch{},
-		PartsOrdering{},
-		PerformRepair{},
-		QualityCheck{},
-		RemoteDiagnosis{},
-		ReportIssue{},
-		ScheduleRepair{},
-		Triage{},
-		WaitForParts{},
-	}
-	for _, target := range targets {
-		if err := f.beforeTransition(context.Background(), target); err != nil {
-			t.Fatalf("beforeTransition(%T): %v", target, err)
-		}
-	}
-
-	for _, name := range []string{
-		"closed_resolved", "closed_unrepairable", "customer_confirmation", "on_site_dispatch",
-		"parts_ordering", "perform_repair", "quality_check", "remote_diagnosis",
-		"report_issue", "schedule_repair", "triage", "wait_for_parts",
-	} {
-		if called[name] != 1 {
-			t.Fatalf("expected hook %s to run once, got %d", name, called[name])
 		}
 	}
 }

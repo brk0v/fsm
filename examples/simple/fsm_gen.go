@@ -12,10 +12,6 @@ type State interface {
 	Key() string
 }
 
-func noopBefore[Data any](_ context.Context, _ Data) error {
-	return nil
-}
-
 type Close struct{}
 
 func (Close) isState()    {}
@@ -56,14 +52,10 @@ type ReadWrite interface {
 }
 
 type Transitions[Data any] struct {
-	OnOpen      func(context.Context, Data, Open) (ReadWrite, error)
-	OnRead      func(context.Context, Data, Read) (Close, error)
-	OnWrite     func(context.Context, Data, Write) (Close, error)
-	OnClose     func(context.Context, Data, Close) error
-	BeforeClose func(context.Context, Data) error
-	BeforeOpen  func(context.Context, Data) error
-	BeforeRead  func(context.Context, Data) error
-	BeforeWrite func(context.Context, Data) error
+	OnOpen  func(context.Context, Data, Open) (ReadWrite, error)
+	OnRead  func(context.Context, Data, Read) (Close, error)
+	OnWrite func(context.Context, Data, Write) (Close, error)
+	OnClose func(context.Context, Data, Close) error
 }
 
 func (t Transitions[Data]) Validate() error {
@@ -82,21 +74,6 @@ func (t Transitions[Data]) Validate() error {
 	return nil
 }
 
-func (t *Transitions[Data]) setDefaults() {
-	if t.BeforeClose == nil {
-		t.BeforeClose = noopBefore[Data]
-	}
-	if t.BeforeOpen == nil {
-		t.BeforeOpen = noopBefore[Data]
-	}
-	if t.BeforeRead == nil {
-		t.BeforeRead = noopBefore[Data]
-	}
-	if t.BeforeWrite == nil {
-		t.BeforeWrite = noopBefore[Data]
-	}
-}
-
 type FSM[Data any] struct {
 	state       State
 	data        Data
@@ -108,7 +85,6 @@ func CreateFSM[Data any](data Data, transitions Transitions[Data]) (*FSM[Data], 
 }
 
 func CreateFSMWithState[Data any](start State, data Data, transitions Transitions[Data]) (*FSM[Data], error) {
-	transitions.setDefaults()
 	if err := transitions.Validate(); err != nil {
 		return nil, err
 	}
@@ -153,8 +129,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -163,8 +139,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
@@ -173,28 +149,13 @@ func (f *FSM[Data]) Step(ctx context.Context) (State, bool, error) {
 		if err != nil {
 			return s, false, err
 		}
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
+		if !isKnownState(next) {
+			return s, false, fmt.Errorf("unhandled transition target type %T", next)
 		}
 		f.state = next
 		return next, false, nil
 	default:
 		return f.state, false, fmt.Errorf("unhandled state type %T", f.state)
-	}
-}
-
-func (f *FSM[Data]) beforeTransition(ctx context.Context, next State) error {
-	switch n := next.(type) {
-	case Close:
-		return f.transitions.BeforeClose(ctx, f.data)
-	case Open:
-		return f.transitions.BeforeOpen(ctx, f.data)
-	case Read:
-		return f.transitions.BeforeRead(ctx, f.data)
-	case Write:
-		return f.transitions.BeforeWrite(ctx, f.data)
-	default:
-		return fmt.Errorf("unhandled transition target type %T", n)
 	}
 }
 

@@ -139,7 +139,7 @@ func TestStateToMethods(t *testing.T) {
 	}
 }
 
-func TestBeforeHookRunsBeforeTransition(t *testing.T) {
+func TestRunExecutesTransitionHandlersInOrder(t *testing.T) {
 	type Data struct {
 		Trace string
 	}
@@ -160,18 +160,6 @@ func TestBeforeHookRunsBeforeTransition(t *testing.T) {
 			d.Trace += "on-close>"
 			return nil
 		},
-		BeforeOpen: func(_ context.Context, d *Data) error {
-			d.Trace += "before-open>"
-			return nil
-		},
-		BeforeRead: func(_ context.Context, d *Data) error {
-			d.Trace += "before-read>"
-			return nil
-		},
-		BeforeClose: func(_ context.Context, d *Data) error {
-			d.Trace += "before-close>"
-			return nil
-		},
 	}
 
 	fsm, err := CreateFSM(data, transitions)
@@ -186,12 +174,12 @@ func TestBeforeHookRunsBeforeTransition(t *testing.T) {
 	if _, ok := final.(Close); !ok {
 		t.Fatalf("expected Close, got %T", final)
 	}
-	if data.Trace != "on-open>before-read>on-read>before-close>on-close>" {
-		t.Fatalf("expected trace on-open>before-read>on-read>before-close>on-close>, got %q", data.Trace)
+	if data.Trace != "on-open>on-read>on-close>" {
+		t.Fatalf("expected trace on-open>on-read>on-close>, got %q", data.Trace)
 	}
 }
 
-func TestBeforeHookDoesNotRunWhenTransitionReturnsError(t *testing.T) {
+func TestStepTransitionErrorKeepsCurrentState(t *testing.T) {
 	type Data struct {
 		Trace string
 	}
@@ -209,10 +197,6 @@ func TestBeforeHookDoesNotRunWhenTransitionReturnsError(t *testing.T) {
 			return Close{}, nil
 		},
 		OnClose: func(_ context.Context, d *Data, s Close) error {
-			return nil
-		},
-		BeforeRead: func(_ context.Context, d *Data) error {
-			d.Trace += "before-read>"
 			return nil
 		},
 	}
@@ -233,11 +217,11 @@ func TestBeforeHookDoesNotRunWhenTransitionReturnsError(t *testing.T) {
 		t.Fatalf("expected state to remain Open, got %T", next)
 	}
 	if data.Trace != "on-open>" {
-		t.Fatalf("expected before hook to be skipped on transition error, got %q", data.Trace)
+		t.Fatalf("expected trace to include only failing transition, got %q", data.Trace)
 	}
 }
 
-func TestBeforeHookDoesNotRunWhenTransitionReturnsErrorWithRun(t *testing.T) {
+func TestRunTransitionErrorKeepsCurrentState(t *testing.T) {
 	type Data struct {
 		Trace string
 	}
@@ -257,10 +241,6 @@ func TestBeforeHookDoesNotRunWhenTransitionReturnsErrorWithRun(t *testing.T) {
 		OnClose: func(_ context.Context, d *Data, s Close) error {
 			return nil
 		},
-		BeforeRead: func(_ context.Context, d *Data) error {
-			d.Trace += "before-read>"
-			return nil
-		},
 	}
 
 	fsm, err := CreateFSM(data, transitions)
@@ -276,7 +256,7 @@ func TestBeforeHookDoesNotRunWhenTransitionReturnsErrorWithRun(t *testing.T) {
 		t.Fatalf("expected final state to remain Open, got %T", final)
 	}
 	if data.Trace != "on-open>" {
-		t.Fatalf("expected before hook to be skipped on transition error, got %q", data.Trace)
+		t.Fatalf("expected trace to include only failing transition, got %q", data.Trace)
 	}
 }
 
