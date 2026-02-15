@@ -23,9 +23,8 @@ const (
 
 type Machine struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	InitialState  string                 `protobuf:"bytes,2,opt,name=initial_state,json=initialState,proto3" json:"initial_state,omitempty"`
-	States        []*State               `protobuf:"bytes,3,rep,name=states,proto3" json:"states,omitempty"`
+	InitialState  string                 `protobuf:"bytes,1,opt,name=initial_state,json=initialState,proto3" json:"initial_state,omitempty"`
+	States        []*State               `protobuf:"bytes,2,rep,name=states,proto3" json:"states,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -58,13 +57,6 @@ func (x *Machine) ProtoReflect() protoreflect.Message {
 // Deprecated: Use Machine.ProtoReflect.Descriptor instead.
 func (*Machine) Descriptor() ([]byte, []int) {
 	return file_proto_fsm_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *Machine) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
 }
 
 func (x *Machine) GetInitialState() string {
@@ -137,11 +129,10 @@ var File_proto_fsm_proto protoreflect.FileDescriptor
 
 const file_proto_fsm_proto_rawDesc = "" +
 	"\n" +
-	"\x0fproto/fsm.proto\x12\tgosm.spec\"l\n" +
-	"\aMachine\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12#\n" +
-	"\rinitial_state\x18\x02 \x01(\tR\finitialState\x12(\n" +
-	"\x06states\x18\x03 \x03(\v2\x10.gosm.spec.StateR\x06states\"/\n" +
+	"\x0fproto/fsm.proto\x12\tgosm.spec\"X\n" +
+	"\aMachine\x12#\n" +
+	"\rinitial_state\x18\x01 \x01(\tR\finitialState\x12(\n" +
+	"\x06states\x18\x02 \x03(\v2\x10.gosm.spec.StateR\x06states\"/\n" +
 	"\x05State\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x12\n" +
 	"\x04next\x18\x02 \x03(\tR\x04nextB$Z\"github.com/brk0v/gosm/proto;specpbb\x06proto3"

@@ -23,7 +23,6 @@ type stateInfo struct {
 }
 
 type machineModel struct {
-	NameType       string
 	InitialKey     string
 	InitialType    string
 	States         []stateInfo
@@ -81,9 +80,6 @@ func readSpec(path string) (*specpb.Machine, error) {
 }
 
 func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, error) {
-	if spec.GetName() == "" {
-		return machineModel{}, errors.New("machine.name is required")
-	}
 	if spec.GetInitialState() == "" {
 		return machineModel{}, errors.New("machine.initial_state is required")
 	}
@@ -92,7 +88,6 @@ func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, err
 	}
 
 	statesByKey := make(map[string]stateInfo, len(spec.GetStates()))
-	typeNameByKey := make(map[string]string, len(spec.GetStates()))
 	typeNames := make(map[string]string, len(spec.GetStates()))
 
 	for _, s := range spec.GetStates() {
@@ -109,8 +104,6 @@ func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, err
 			return machineModel{}, fmt.Errorf("state names %q and %q collide to type %q; rename one state", prev, k, tn)
 		}
 		typeNames[tn] = k
-		typeNameByKey[k] = tn
-
 		nextSeen := map[string]struct{}{}
 		next := make([]string, 0, len(s.GetNext()))
 		for _, n := range s.GetNext() {
@@ -179,7 +172,6 @@ func buildModel(spec *specpb.Machine, pkg, sourceName string) (machineModel, err
 	}
 
 	return machineModel{
-		NameType:       toExportedIdent(spec.GetName()),
 		InitialKey:     initial.Key,
 		InitialType:    initial.TypeName,
 		States:         states,

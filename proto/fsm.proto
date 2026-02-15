@@ -5,9 +5,8 @@ package gosm.spec;
 option go_package = "github.com/brk0v/gosm/proto;specpb";
 
 message Machine {
-  string name = 1;
-  string initial_state = 2;
-  repeated State states = 3;
+  string initial_state = 1;
+  repeated State states = 2;
 }
 
 message State {

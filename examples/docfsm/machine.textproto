@@ -1,4 +1,3 @@
-name: "doc_fsm"
 initial_state: "open"
 states: {
   name: "open"

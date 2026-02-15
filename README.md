@@ -15,7 +15,6 @@ Schema: `proto/fsm.proto`
 Example spec: `examples/docfsm/machine.textproto`
 
 ```text
-name: "doc_fsm"
 initial_state: "open"
 states: { name: "open"  next: "read"  next: "write" }
 states: { name: "read"  next: "close" }
