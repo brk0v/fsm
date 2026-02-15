@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> report_issue
+    report_issue --> triage
+    triage --> remote_diagnosis
+    triage --> on_site_dispatch
+    remote_diagnosis --> parts_ordering
+    remote_diagnosis --> schedule_repair
+    remote_diagnosis --> closed_unrepairable
+    on_site_dispatch --> parts_ordering
+    on_site_dispatch --> schedule_repair
+    parts_ordering --> wait_for_parts
+    wait_for_parts --> parts_ordering
+    wait_for_parts --> schedule_repair
+    schedule_repair --> perform_repair
+    perform_repair --> quality_check
+    quality_check --> perform_repair
+    quality_check --> customer_confirmation
+    customer_confirmation --> closed_resolved
+    customer_confirmation --> closed_unrepairable
+    closed_resolved
+    closed_unrepairable

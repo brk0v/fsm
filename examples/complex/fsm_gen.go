@@ -12,360 +12,278 @@ type state interface {
 	Key() string
 }
 
-type Browsing struct{}
+type ClosedResolved struct{}
 
-func (Browsing) isState()                                   {}
-func (Browsing) Key() string                                { return "browsing" }
-func (Browsing) isBrowsingCart()                            {}
-func (Browsing) isBrowsingCartCheckout()                    {}
-func (Browsing) isBrowsingReturnProcessing()                {}
-func (Browsing) isBrowsingReturnProcessingVerifyInventory() {}
-func (Browsing) ToBrowsing() Browsing {
-	return Browsing{}
-}
-func (Browsing) ToCart() Cart {
-	return Cart{}
-}
+func (ClosedResolved) isState()                            {}
+func (ClosedResolved) Key() string                         { return "closed_resolved" }
+func (ClosedResolved) isClosedResolvedClosedUnrepairable() {}
 
-type Cart struct{}
+type ClosedUnrepairable struct{}
 
-func (Cart) isState()                             {}
-func (Cart) Key() string                          { return "cart" }
-func (Cart) isBrowsingCart()                      {}
-func (Cart) isBrowsingCartCheckout()              {}
-func (Cart) isCartChooseShippingVerifyInventory() {}
-func (Cart) isCartVerifyInventory()               {}
-func (Cart) ToBrowsing() Browsing {
-	return Browsing{}
+func (ClosedUnrepairable) isState()                                         {}
+func (ClosedUnrepairable) Key() string                                      { return "closed_unrepairable" }
+func (ClosedUnrepairable) isClosedResolvedClosedUnrepairable()              {}
+func (ClosedUnrepairable) isClosedUnrepairablePartsOrderingScheduleRepair() {}
+
+type CustomerConfirmation struct{}
+
+func (CustomerConfirmation) isState()                             {}
+func (CustomerConfirmation) Key() string                          { return "customer_confirmation" }
+func (CustomerConfirmation) isCustomerConfirmationPerformRepair() {}
+func (CustomerConfirmation) ToClosedResolved() ClosedResolved {
+	return ClosedResolved{}
 }
-func (Cart) ToCart() Cart {
-	return Cart{}
-}
-func (Cart) ToCheckout() Checkout {
-	return Checkout{}
+func (CustomerConfirmation) ToClosedUnrepairable() ClosedUnrepairable {
+	return ClosedUnrepairable{}
 }
 
-type Checkout struct{}
+type OnSiteDispatch struct{}
 
-func (Checkout) isState()                          {}
-func (Checkout) Key() string                       { return "checkout" }
-func (Checkout) isBrowsingCartCheckout()           {}
-func (Checkout) isCheckoutFraudCheckPaymentRetry() {}
-func (Checkout) isCheckoutPackagingPaymentRetry()  {}
-func (Checkout) isCheckoutPaymentProcessing()      {}
-func (Checkout) ToCart() Cart {
-	return Cart{}
+func (OnSiteDispatch) isState()                         {}
+func (OnSiteDispatch) Key() string                      { return "on_site_dispatch" }
+func (OnSiteDispatch) isOnSiteDispatchRemoteDiagnosis() {}
+func (OnSiteDispatch) ToPartsOrdering() PartsOrdering {
+	return PartsOrdering{}
 }
-func (Checkout) ToVerifyInventory() VerifyInventory {
-	return VerifyInventory{}
+func (OnSiteDispatch) ToScheduleRepair() ScheduleRepair {
+	return ScheduleRepair{}
 }
 
-type ChooseShipping struct{}
+type PartsOrdering struct{}
 
-func (ChooseShipping) isState()                             {}
-func (ChooseShipping) Key() string                          { return "choose_shipping" }
-func (ChooseShipping) isCartChooseShippingVerifyInventory() {}
-func (ChooseShipping) ToCheckout() Checkout {
-	return Checkout{}
-}
-func (ChooseShipping) ToPaymentProcessing() PaymentProcessing {
-	return PaymentProcessing{}
+func (PartsOrdering) isState()                                         {}
+func (PartsOrdering) Key() string                                      { return "parts_ordering" }
+func (PartsOrdering) isClosedUnrepairablePartsOrderingScheduleRepair() {}
+func (PartsOrdering) isPartsOrderingScheduleRepair()                   {}
+func (PartsOrdering) ToWaitForParts() WaitForParts {
+	return WaitForParts{}
 }
 
-type Delivered struct{}
+type PerformRepair struct{}
 
-func (Delivered) isState()                     {}
-func (Delivered) Key() string                  { return "delivered" }
-func (Delivered) isDeliveredReturnProcessing() {}
-func (Delivered) ToBrowsing() Browsing {
-	return Browsing{}
-}
-func (Delivered) ToReturnProcessing() ReturnProcessing {
-	return ReturnProcessing{}
+func (PerformRepair) isState()                             {}
+func (PerformRepair) Key() string                          { return "perform_repair" }
+func (PerformRepair) isCustomerConfirmationPerformRepair() {}
+func (PerformRepair) ToQualityCheck() QualityCheck {
+	return QualityCheck{}
 }
 
-type FraudCheck struct{}
+type QualityCheck struct{}
 
-func (FraudCheck) isState()                          {}
-func (FraudCheck) Key() string                       { return "fraud_check" }
-func (FraudCheck) isCheckoutFraudCheckPaymentRetry() {}
-func (FraudCheck) ToCheckout() Checkout {
-	return Checkout{}
+func (QualityCheck) isState()    {}
+func (QualityCheck) Key() string { return "quality_check" }
+func (QualityCheck) ToPerformRepair() PerformRepair {
+	return PerformRepair{}
 }
-func (FraudCheck) ToPaymentRetry() PaymentRetry {
-	return PaymentRetry{}
-}
-func (FraudCheck) ToPackaging() Packaging {
-	return Packaging{}
+func (QualityCheck) ToCustomerConfirmation() CustomerConfirmation {
+	return CustomerConfirmation{}
 }
 
-type Packaging struct{}
+type RemoteDiagnosis struct{}
 
-func (Packaging) isState()                         {}
-func (Packaging) Key() string                      { return "packaging" }
-func (Packaging) isCheckoutPackagingPaymentRetry() {}
-func (Packaging) ToVerifyInventory() VerifyInventory {
-	return VerifyInventory{}
+func (RemoteDiagnosis) isState()                         {}
+func (RemoteDiagnosis) Key() string                      { return "remote_diagnosis" }
+func (RemoteDiagnosis) isOnSiteDispatchRemoteDiagnosis() {}
+func (RemoteDiagnosis) ToPartsOrdering() PartsOrdering {
+	return PartsOrdering{}
 }
-func (Packaging) ToShipped() Shipped {
-	return Shipped{}
+func (RemoteDiagnosis) ToScheduleRepair() ScheduleRepair {
+	return ScheduleRepair{}
 }
-
-type PaymentProcessing struct{}
-
-func (PaymentProcessing) isState()                     {}
-func (PaymentProcessing) Key() string                  { return "payment_processing" }
-func (PaymentProcessing) isCheckoutPaymentProcessing() {}
-func (PaymentProcessing) ToCheckout() Checkout {
-	return Checkout{}
-}
-func (PaymentProcessing) ToPaymentRetry() PaymentRetry {
-	return PaymentRetry{}
-}
-func (PaymentProcessing) ToFraudCheck() FraudCheck {
-	return FraudCheck{}
+func (RemoteDiagnosis) ToClosedUnrepairable() ClosedUnrepairable {
+	return ClosedUnrepairable{}
 }
 
-type PaymentRetry struct{}
+type ReportIssue struct{}
 
-func (PaymentRetry) isState()                          {}
-func (PaymentRetry) Key() string                       { return "payment_retry" }
-func (PaymentRetry) isCheckoutFraudCheckPaymentRetry() {}
-func (PaymentRetry) isCheckoutPackagingPaymentRetry()  {}
-func (PaymentRetry) ToCheckout() Checkout {
-	return Checkout{}
-}
-func (PaymentRetry) ToPaymentProcessing() PaymentProcessing {
-	return PaymentProcessing{}
+func (ReportIssue) isState()    {}
+func (ReportIssue) Key() string { return "report_issue" }
+func (ReportIssue) ToTriage() Triage {
+	return Triage{}
 }
 
-type ReturnProcessing struct{}
+type ScheduleRepair struct{}
 
-func (ReturnProcessing) isState()                                   {}
-func (ReturnProcessing) Key() string                                { return "return_processing" }
-func (ReturnProcessing) isBrowsingReturnProcessing()                {}
-func (ReturnProcessing) isBrowsingReturnProcessingVerifyInventory() {}
-func (ReturnProcessing) isDeliveredReturnProcessing()               {}
-func (ReturnProcessing) ToBrowsing() Browsing {
-	return Browsing{}
-}
-func (ReturnProcessing) ToReturnProcessing() ReturnProcessing {
-	return ReturnProcessing{}
-}
-func (ReturnProcessing) ToVerifyInventory() VerifyInventory {
-	return VerifyInventory{}
+func (ScheduleRepair) isState()                                         {}
+func (ScheduleRepair) Key() string                                      { return "schedule_repair" }
+func (ScheduleRepair) isClosedUnrepairablePartsOrderingScheduleRepair() {}
+func (ScheduleRepair) isPartsOrderingScheduleRepair()                   {}
+func (ScheduleRepair) ToPerformRepair() PerformRepair {
+	return PerformRepair{}
 }
 
-type Shipped struct{}
+type Triage struct{}
 
-func (Shipped) isState()                  {}
-func (Shipped) Key() string               { return "shipped" }
-func (Shipped) isShippedVerifyInventory() {}
-func (Shipped) ToDelivered() Delivered {
-	return Delivered{}
+func (Triage) isState()    {}
+func (Triage) Key() string { return "triage" }
+func (Triage) ToRemoteDiagnosis() RemoteDiagnosis {
+	return RemoteDiagnosis{}
 }
-func (Shipped) ToReturnProcessing() ReturnProcessing {
-	return ReturnProcessing{}
-}
-
-type VerifyInventory struct{}
-
-func (VerifyInventory) isState()                                   {}
-func (VerifyInventory) Key() string                                { return "verify_inventory" }
-func (VerifyInventory) isBrowsingReturnProcessingVerifyInventory() {}
-func (VerifyInventory) isCartChooseShippingVerifyInventory()       {}
-func (VerifyInventory) isCartVerifyInventory()                     {}
-func (VerifyInventory) isShippedVerifyInventory()                  {}
-func (VerifyInventory) ToCart() Cart {
-	return Cart{}
-}
-func (VerifyInventory) ToVerifyInventory() VerifyInventory {
-	return VerifyInventory{}
-}
-func (VerifyInventory) ToChooseShipping() ChooseShipping {
-	return ChooseShipping{}
+func (Triage) ToOnSiteDispatch() OnSiteDispatch {
+	return OnSiteDispatch{}
 }
 
-type BrowsingCart interface {
+type WaitForParts struct{}
+
+func (WaitForParts) isState()    {}
+func (WaitForParts) Key() string { return "wait_for_parts" }
+func (WaitForParts) ToPartsOrdering() PartsOrdering {
+	return PartsOrdering{}
+}
+func (WaitForParts) ToScheduleRepair() ScheduleRepair {
+	return ScheduleRepair{}
+}
+
+type ClosedResolvedClosedUnrepairable interface {
 	state
-	isBrowsingCart()
+	isClosedResolvedClosedUnrepairable()
 }
 
-type BrowsingCartCheckout interface {
+type PartsOrderingScheduleRepair interface {
 	state
-	isBrowsingCartCheckout()
+	isPartsOrderingScheduleRepair()
 }
 
-type CartVerifyInventory interface {
+type CustomerConfirmationPerformRepair interface {
 	state
-	isCartVerifyInventory()
+	isCustomerConfirmationPerformRepair()
 }
 
-type CheckoutPaymentProcessing interface {
+type ClosedUnrepairablePartsOrderingScheduleRepair interface {
 	state
-	isCheckoutPaymentProcessing()
+	isClosedUnrepairablePartsOrderingScheduleRepair()
 }
 
-type BrowsingReturnProcessing interface {
+type OnSiteDispatchRemoteDiagnosis interface {
 	state
-	isBrowsingReturnProcessing()
-}
-
-type CheckoutPackagingPaymentRetry interface {
-	state
-	isCheckoutPackagingPaymentRetry()
-}
-
-type ShippedVerifyInventory interface {
-	state
-	isShippedVerifyInventory()
-}
-
-type CheckoutFraudCheckPaymentRetry interface {
-	state
-	isCheckoutFraudCheckPaymentRetry()
-}
-
-type BrowsingReturnProcessingVerifyInventory interface {
-	state
-	isBrowsingReturnProcessingVerifyInventory()
-}
-
-type DeliveredReturnProcessing interface {
-	state
-	isDeliveredReturnProcessing()
-}
-
-type CartChooseShippingVerifyInventory interface {
-	state
-	isCartChooseShippingVerifyInventory()
+	isOnSiteDispatchRemoteDiagnosis()
 }
 
 type Transitions[Data any] struct {
-	OnBrowsing              func(context.Context, Data, Browsing) (BrowsingCart, error)
-	OnCart                  func(context.Context, Data, Cart) (BrowsingCartCheckout, error)
-	OnCheckout              func(context.Context, Data, Checkout) (CartVerifyInventory, error)
-	OnChooseShipping        func(context.Context, Data, ChooseShipping) (CheckoutPaymentProcessing, error)
-	OnDelivered             func(context.Context, Data, Delivered) (BrowsingReturnProcessing, error)
-	OnFraudCheck            func(context.Context, Data, FraudCheck) (CheckoutPackagingPaymentRetry, error)
-	OnPackaging             func(context.Context, Data, Packaging) (ShippedVerifyInventory, error)
-	OnPaymentProcessing     func(context.Context, Data, PaymentProcessing) (CheckoutFraudCheckPaymentRetry, error)
-	OnPaymentRetry          func(context.Context, Data, PaymentRetry) (CheckoutPaymentProcessing, error)
-	OnReturnProcessing      func(context.Context, Data, ReturnProcessing) (BrowsingReturnProcessingVerifyInventory, error)
-	OnShipped               func(context.Context, Data, Shipped) (DeliveredReturnProcessing, error)
-	OnVerifyInventory       func(context.Context, Data, VerifyInventory) (CartChooseShippingVerifyInventory, error)
-	BeforeBrowsing          func(context.Context, Data) error
-	BeforeCart              func(context.Context, Data) error
-	BeforeCheckout          func(context.Context, Data) error
-	BeforeChooseShipping    func(context.Context, Data) error
-	BeforeDelivered         func(context.Context, Data) error
-	BeforeFraudCheck        func(context.Context, Data) error
-	BeforePackaging         func(context.Context, Data) error
-	BeforePaymentProcessing func(context.Context, Data) error
-	BeforePaymentRetry      func(context.Context, Data) error
-	BeforeReturnProcessing  func(context.Context, Data) error
-	BeforeShipped           func(context.Context, Data) error
-	BeforeVerifyInventory   func(context.Context, Data) error
+	OnCustomerConfirmation     func(context.Context, Data, CustomerConfirmation) (ClosedResolvedClosedUnrepairable, error)
+	OnOnSiteDispatch           func(context.Context, Data, OnSiteDispatch) (PartsOrderingScheduleRepair, error)
+	OnPartsOrdering            func(context.Context, Data, PartsOrdering) (WaitForParts, error)
+	OnPerformRepair            func(context.Context, Data, PerformRepair) (QualityCheck, error)
+	OnQualityCheck             func(context.Context, Data, QualityCheck) (CustomerConfirmationPerformRepair, error)
+	OnRemoteDiagnosis          func(context.Context, Data, RemoteDiagnosis) (ClosedUnrepairablePartsOrderingScheduleRepair, error)
+	OnReportIssue              func(context.Context, Data, ReportIssue) (Triage, error)
+	OnScheduleRepair           func(context.Context, Data, ScheduleRepair) (PerformRepair, error)
+	OnTriage                   func(context.Context, Data, Triage) (OnSiteDispatchRemoteDiagnosis, error)
+	OnWaitForParts             func(context.Context, Data, WaitForParts) (PartsOrderingScheduleRepair, error)
+	OnClosedResolved           func(context.Context, Data, ClosedResolved) error
+	OnClosedUnrepairable       func(context.Context, Data, ClosedUnrepairable) error
+	BeforeClosedResolved       func(context.Context, Data) error
+	BeforeClosedUnrepairable   func(context.Context, Data) error
+	BeforeCustomerConfirmation func(context.Context, Data) error
+	BeforeOnSiteDispatch       func(context.Context, Data) error
+	BeforePartsOrdering        func(context.Context, Data) error
+	BeforePerformRepair        func(context.Context, Data) error
+	BeforeQualityCheck         func(context.Context, Data) error
+	BeforeRemoteDiagnosis      func(context.Context, Data) error
+	BeforeReportIssue          func(context.Context, Data) error
+	BeforeScheduleRepair       func(context.Context, Data) error
+	BeforeTriage               func(context.Context, Data) error
+	BeforeWaitForParts         func(context.Context, Data) error
 }
 
 func (t Transitions[Data]) Validate() error {
-	if t.OnBrowsing == nil {
-		return fmt.Errorf("missing transition OnBrowsing")
+	if t.OnCustomerConfirmation == nil {
+		return fmt.Errorf("missing transition OnCustomerConfirmation")
 	}
-	if t.OnCart == nil {
-		return fmt.Errorf("missing transition OnCart")
+	if t.OnOnSiteDispatch == nil {
+		return fmt.Errorf("missing transition OnOnSiteDispatch")
 	}
-	if t.OnCheckout == nil {
-		return fmt.Errorf("missing transition OnCheckout")
+	if t.OnPartsOrdering == nil {
+		return fmt.Errorf("missing transition OnPartsOrdering")
 	}
-	if t.OnChooseShipping == nil {
-		return fmt.Errorf("missing transition OnChooseShipping")
+	if t.OnPerformRepair == nil {
+		return fmt.Errorf("missing transition OnPerformRepair")
 	}
-	if t.OnDelivered == nil {
-		return fmt.Errorf("missing transition OnDelivered")
+	if t.OnQualityCheck == nil {
+		return fmt.Errorf("missing transition OnQualityCheck")
 	}
-	if t.OnFraudCheck == nil {
-		return fmt.Errorf("missing transition OnFraudCheck")
+	if t.OnRemoteDiagnosis == nil {
+		return fmt.Errorf("missing transition OnRemoteDiagnosis")
 	}
-	if t.OnPackaging == nil {
-		return fmt.Errorf("missing transition OnPackaging")
+	if t.OnReportIssue == nil {
+		return fmt.Errorf("missing transition OnReportIssue")
 	}
-	if t.OnPaymentProcessing == nil {
-		return fmt.Errorf("missing transition OnPaymentProcessing")
+	if t.OnScheduleRepair == nil {
+		return fmt.Errorf("missing transition OnScheduleRepair")
 	}
-	if t.OnPaymentRetry == nil {
-		return fmt.Errorf("missing transition OnPaymentRetry")
+	if t.OnTriage == nil {
+		return fmt.Errorf("missing transition OnTriage")
 	}
-	if t.OnReturnProcessing == nil {
-		return fmt.Errorf("missing transition OnReturnProcessing")
+	if t.OnWaitForParts == nil {
+		return fmt.Errorf("missing transition OnWaitForParts")
 	}
-	if t.OnShipped == nil {
-		return fmt.Errorf("missing transition OnShipped")
+	if t.OnClosedResolved == nil {
+		return fmt.Errorf("missing transition OnClosedResolved")
 	}
-	if t.OnVerifyInventory == nil {
-		return fmt.Errorf("missing transition OnVerifyInventory")
+	if t.OnClosedUnrepairable == nil {
+		return fmt.Errorf("missing transition OnClosedUnrepairable")
 	}
 	return nil
 }
 
 func (t *Transitions[Data]) setDefaults() {
-	if t.BeforeBrowsing == nil {
-		t.BeforeBrowsing = func(_ context.Context, _ Data) error {
+	if t.BeforeClosedResolved == nil {
+		t.BeforeClosedResolved = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeCart == nil {
-		t.BeforeCart = func(_ context.Context, _ Data) error {
+	if t.BeforeClosedUnrepairable == nil {
+		t.BeforeClosedUnrepairable = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeCheckout == nil {
-		t.BeforeCheckout = func(_ context.Context, _ Data) error {
+	if t.BeforeCustomerConfirmation == nil {
+		t.BeforeCustomerConfirmation = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeChooseShipping == nil {
-		t.BeforeChooseShipping = func(_ context.Context, _ Data) error {
+	if t.BeforeOnSiteDispatch == nil {
+		t.BeforeOnSiteDispatch = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeDelivered == nil {
-		t.BeforeDelivered = func(_ context.Context, _ Data) error {
+	if t.BeforePartsOrdering == nil {
+		t.BeforePartsOrdering = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeFraudCheck == nil {
-		t.BeforeFraudCheck = func(_ context.Context, _ Data) error {
+	if t.BeforePerformRepair == nil {
+		t.BeforePerformRepair = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforePackaging == nil {
-		t.BeforePackaging = func(_ context.Context, _ Data) error {
+	if t.BeforeQualityCheck == nil {
+		t.BeforeQualityCheck = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforePaymentProcessing == nil {
-		t.BeforePaymentProcessing = func(_ context.Context, _ Data) error {
+	if t.BeforeRemoteDiagnosis == nil {
+		t.BeforeRemoteDiagnosis = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforePaymentRetry == nil {
-		t.BeforePaymentRetry = func(_ context.Context, _ Data) error {
+	if t.BeforeReportIssue == nil {
+		t.BeforeReportIssue = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeReturnProcessing == nil {
-		t.BeforeReturnProcessing = func(_ context.Context, _ Data) error {
+	if t.BeforeScheduleRepair == nil {
+		t.BeforeScheduleRepair = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeShipped == nil {
-		t.BeforeShipped = func(_ context.Context, _ Data) error {
+	if t.BeforeTriage == nil {
+		t.BeforeTriage = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
-	if t.BeforeVerifyInventory == nil {
-		t.BeforeVerifyInventory = func(_ context.Context, _ Data) error {
+	if t.BeforeWaitForParts == nil {
+		t.BeforeWaitForParts = func(_ context.Context, _ Data) error {
 			return nil
 		}
 	}
@@ -378,7 +296,7 @@ type FSM[Data any] struct {
 }
 
 func CreateFSM[Data any](data Data, transitions Transitions[Data]) (*FSM[Data], error) {
-	return CreateFSMWithState(Browsing{}, data, transitions)
+	return CreateFSMWithState(ReportIssue{}, data, transitions)
 }
 
 func CreateFSMWithState[Data any](start state, data Data, transitions Transitions[Data]) (*FSM[Data], error) {
@@ -416,8 +334,14 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 	}
 
 	switch s := f.state.(type) {
-	case Browsing:
-		next, err := f.transitions.OnBrowsing(ctx, f.data, s)
+	case ClosedResolved:
+		err := f.transitions.OnClosedResolved(ctx, f.data, s)
+		return s, true, err
+	case ClosedUnrepairable:
+		err := f.transitions.OnClosedUnrepairable(ctx, f.data, s)
+		return s, true, err
+	case CustomerConfirmation:
+		next, err := f.transitions.OnCustomerConfirmation(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -426,8 +350,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case Cart:
-		next, err := f.transitions.OnCart(ctx, f.data, s)
+	case OnSiteDispatch:
+		next, err := f.transitions.OnOnSiteDispatch(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -436,8 +360,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case Checkout:
-		next, err := f.transitions.OnCheckout(ctx, f.data, s)
+	case PartsOrdering:
+		next, err := f.transitions.OnPartsOrdering(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -446,8 +370,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case ChooseShipping:
-		next, err := f.transitions.OnChooseShipping(ctx, f.data, s)
+	case PerformRepair:
+		next, err := f.transitions.OnPerformRepair(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -456,8 +380,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case Delivered:
-		next, err := f.transitions.OnDelivered(ctx, f.data, s)
+	case QualityCheck:
+		next, err := f.transitions.OnQualityCheck(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -466,8 +390,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case FraudCheck:
-		next, err := f.transitions.OnFraudCheck(ctx, f.data, s)
+	case RemoteDiagnosis:
+		next, err := f.transitions.OnRemoteDiagnosis(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -476,8 +400,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case Packaging:
-		next, err := f.transitions.OnPackaging(ctx, f.data, s)
+	case ReportIssue:
+		next, err := f.transitions.OnReportIssue(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -486,8 +410,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case PaymentProcessing:
-		next, err := f.transitions.OnPaymentProcessing(ctx, f.data, s)
+	case ScheduleRepair:
+		next, err := f.transitions.OnScheduleRepair(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -496,8 +420,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case PaymentRetry:
-		next, err := f.transitions.OnPaymentRetry(ctx, f.data, s)
+	case Triage:
+		next, err := f.transitions.OnTriage(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -506,28 +430,8 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 		}
 		f.state = next
 		return next, false, nil
-	case ReturnProcessing:
-		next, err := f.transitions.OnReturnProcessing(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
-		if err != nil {
-			return s, false, err
-		}
-		f.state = next
-		return next, false, nil
-	case Shipped:
-		next, err := f.transitions.OnShipped(ctx, f.data, s)
-		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
-			return s, false, beforeErr
-		}
-		if err != nil {
-			return s, false, err
-		}
-		f.state = next
-		return next, false, nil
-	case VerifyInventory:
-		next, err := f.transitions.OnVerifyInventory(ctx, f.data, s)
+	case WaitForParts:
+		next, err := f.transitions.OnWaitForParts(ctx, f.data, s)
 		if beforeErr := f.beforeTransition(ctx, next); beforeErr != nil {
 			return s, false, beforeErr
 		}
@@ -543,30 +447,30 @@ func (f *FSM[Data]) Step(ctx context.Context) (state, bool, error) {
 
 func (f *FSM[Data]) beforeTransition(ctx context.Context, next state) error {
 	switch n := next.(type) {
-	case Browsing:
-		return f.transitions.BeforeBrowsing(ctx, f.data)
-	case Cart:
-		return f.transitions.BeforeCart(ctx, f.data)
-	case Checkout:
-		return f.transitions.BeforeCheckout(ctx, f.data)
-	case ChooseShipping:
-		return f.transitions.BeforeChooseShipping(ctx, f.data)
-	case Delivered:
-		return f.transitions.BeforeDelivered(ctx, f.data)
-	case FraudCheck:
-		return f.transitions.BeforeFraudCheck(ctx, f.data)
-	case Packaging:
-		return f.transitions.BeforePackaging(ctx, f.data)
-	case PaymentProcessing:
-		return f.transitions.BeforePaymentProcessing(ctx, f.data)
-	case PaymentRetry:
-		return f.transitions.BeforePaymentRetry(ctx, f.data)
-	case ReturnProcessing:
-		return f.transitions.BeforeReturnProcessing(ctx, f.data)
-	case Shipped:
-		return f.transitions.BeforeShipped(ctx, f.data)
-	case VerifyInventory:
-		return f.transitions.BeforeVerifyInventory(ctx, f.data)
+	case ClosedResolved:
+		return f.transitions.BeforeClosedResolved(ctx, f.data)
+	case ClosedUnrepairable:
+		return f.transitions.BeforeClosedUnrepairable(ctx, f.data)
+	case CustomerConfirmation:
+		return f.transitions.BeforeCustomerConfirmation(ctx, f.data)
+	case OnSiteDispatch:
+		return f.transitions.BeforeOnSiteDispatch(ctx, f.data)
+	case PartsOrdering:
+		return f.transitions.BeforePartsOrdering(ctx, f.data)
+	case PerformRepair:
+		return f.transitions.BeforePerformRepair(ctx, f.data)
+	case QualityCheck:
+		return f.transitions.BeforeQualityCheck(ctx, f.data)
+	case RemoteDiagnosis:
+		return f.transitions.BeforeRemoteDiagnosis(ctx, f.data)
+	case ReportIssue:
+		return f.transitions.BeforeReportIssue(ctx, f.data)
+	case ScheduleRepair:
+		return f.transitions.BeforeScheduleRepair(ctx, f.data)
+	case Triage:
+		return f.transitions.BeforeTriage(ctx, f.data)
+	case WaitForParts:
+		return f.transitions.BeforeWaitForParts(ctx, f.data)
 	default:
 		return fmt.Errorf("unhandled transition target type %T", n)
 	}
@@ -574,30 +478,30 @@ func (f *FSM[Data]) beforeTransition(ctx context.Context, next state) error {
 
 func NewState(key string) (state, error) {
 	switch key {
-	case "browsing":
-		return Browsing{}, nil
-	case "cart":
-		return Cart{}, nil
-	case "checkout":
-		return Checkout{}, nil
-	case "choose_shipping":
-		return ChooseShipping{}, nil
-	case "delivered":
-		return Delivered{}, nil
-	case "fraud_check":
-		return FraudCheck{}, nil
-	case "packaging":
-		return Packaging{}, nil
-	case "payment_processing":
-		return PaymentProcessing{}, nil
-	case "payment_retry":
-		return PaymentRetry{}, nil
-	case "return_processing":
-		return ReturnProcessing{}, nil
-	case "shipped":
-		return Shipped{}, nil
-	case "verify_inventory":
-		return VerifyInventory{}, nil
+	case "closed_resolved":
+		return ClosedResolved{}, nil
+	case "closed_unrepairable":
+		return ClosedUnrepairable{}, nil
+	case "customer_confirmation":
+		return CustomerConfirmation{}, nil
+	case "on_site_dispatch":
+		return OnSiteDispatch{}, nil
+	case "parts_ordering":
+		return PartsOrdering{}, nil
+	case "perform_repair":
+		return PerformRepair{}, nil
+	case "quality_check":
+		return QualityCheck{}, nil
+	case "remote_diagnosis":
+		return RemoteDiagnosis{}, nil
+	case "report_issue":
+		return ReportIssue{}, nil
+	case "schedule_repair":
+		return ScheduleRepair{}, nil
+	case "triage":
+		return Triage{}, nil
+	case "wait_for_parts":
+		return WaitForParts{}, nil
 	default:
 		return nil, fmt.Errorf("unknown state key %q", key)
 	}
@@ -605,29 +509,29 @@ func NewState(key string) (state, error) {
 
 func isKnownState(s state) bool {
 	switch s.(type) {
-	case Browsing:
+	case ClosedResolved:
 		return true
-	case Cart:
+	case ClosedUnrepairable:
 		return true
-	case Checkout:
+	case CustomerConfirmation:
 		return true
-	case ChooseShipping:
+	case OnSiteDispatch:
 		return true
-	case Delivered:
+	case PartsOrdering:
 		return true
-	case FraudCheck:
+	case PerformRepair:
 		return true
-	case Packaging:
+	case QualityCheck:
 		return true
-	case PaymentProcessing:
+	case RemoteDiagnosis:
 		return true
-	case PaymentRetry:
+	case ReportIssue:
 		return true
-	case ReturnProcessing:
+	case ScheduleRepair:
 		return true
-	case Shipped:
+	case Triage:
 		return true
-	case VerifyInventory:
+	case WaitForParts:
 		return true
 	default:
 		return false

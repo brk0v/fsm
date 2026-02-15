@@ -56,6 +56,7 @@ func main() {
 
 	svgPath := base + ".svg"
 	pngPath := base + ".png"
+	mermaidPath := base + ".mmd"
 
 	nodeRadius := 52.0
 	positions := layoutOnCircle(states, float64(*w), float64(*h), nodeRadius)
@@ -67,8 +68,11 @@ func main() {
 	if err := writePNG(pngPath, machine.GetInitialState(), states, positions, edges, *w, *h, nodeRadius); err != nil {
 		exitErr("write png", err)
 	}
+	if err := writeMermaid(mermaidPath, machine.GetInitialState(), machine); err != nil {
+		exitErr("write mermaid", err)
+	}
 
-	fmt.Printf("generated %s and %s\n", svgPath, pngPath)
+	fmt.Printf("generated %s, %s and %s\n", svgPath, pngPath, mermaidPath)
 }
 
 func exitErr(action string, err error) {
@@ -408,6 +412,58 @@ func setPixel(img *image.RGBA, x, y int, c color.Color) {
 		return
 	}
 	img.Set(x, y, c)
+}
+
+func writeMermaid(path, initial string, m *fsmpb.Machine) error {
+	f, err := os.Create(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	_, _ = fmt.Fprintln(f, "stateDiagram-v2")
+	if initial != "" {
+		_, _ = fmt.Fprintf(f, "    [*] --> %s\n", mermaidStateID(initial))
+	}
+	for _, st := range m.GetStates() {
+		from := st.GetName()
+		if from == "" {
+			continue
+		}
+		if len(st.GetNext()) == 0 {
+			_, _ = fmt.Fprintf(f, "    %s\n", mermaidStateID(from))
+			continue
+		}
+		for _, nx := range st.GetNext() {
+			if nx == "" {
+				continue
+			}
+			_, _ = fmt.Fprintf(f, "    %s --> %s\n", mermaidStateID(from), mermaidStateID(nx))
+		}
+	}
+	return nil
+}
+
+func mermaidStateID(name string) string {
+	var b strings.Builder
+	for _, r := range name {
+		switch {
+		case (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9'):
+			b.WriteRune(r)
+		case r == '_' || r == '-':
+			b.WriteRune('_')
+		default:
+			b.WriteRune('_')
+		}
+	}
+	if b.Len() == 0 {
+		return "state_unknown"
+	}
+	id := b.String()
+	if id[0] >= '0' && id[0] <= '9' {
+		return "s_" + id
+	}
+	return id
 }
 
 func textPixelWidth(s string) int {

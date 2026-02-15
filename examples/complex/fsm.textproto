@@ -1,78 +1,66 @@
-initial_state: "browsing"
+initial_state: "report_issue"
 
 states: {
-  name: "browsing"
-  next: "browsing"
-  next: "cart"
+  name: "report_issue"
+  next: "triage"
 }
 
 states: {
-  name: "cart"
-  next: "browsing"
-  next: "cart"
-  next: "checkout"
+  name: "triage"
+  next: "remote_diagnosis"
+  next: "on_site_dispatch"
 }
 
 states: {
-  name: "checkout"
-  next: "cart"
-  next: "verify_inventory"
+  name: "remote_diagnosis"
+  next: "parts_ordering"
+  next: "schedule_repair"
+  next: "closed_unrepairable"
 }
 
 states: {
-  name: "verify_inventory"
-  next: "cart"
-  next: "verify_inventory"
-  next: "choose_shipping"
+  name: "on_site_dispatch"
+  next: "parts_ordering"
+  next: "schedule_repair"
 }
 
 states: {
-  name: "choose_shipping"
-  next: "checkout"
-  next: "payment_processing"
+  name: "parts_ordering"
+  next: "wait_for_parts"
 }
 
 states: {
-  name: "payment_processing"
-  next: "checkout"
-  next: "payment_retry"
-  next: "fraud_check"
+  name: "wait_for_parts"
+  next: "parts_ordering"
+  next: "schedule_repair"
 }
 
 states: {
-  name: "payment_retry"
-  next: "checkout"
-  next: "payment_processing"
+  name: "schedule_repair"
+  next: "perform_repair"
 }
 
 states: {
-  name: "fraud_check"
-  next: "checkout"
-  next: "payment_retry"
-  next: "packaging"
+  name: "perform_repair"
+  next: "quality_check"
 }
 
 states: {
-  name: "packaging"
-  next: "verify_inventory"
-  next: "shipped"
+  name: "quality_check"
+  next: "perform_repair"
+  next: "customer_confirmation"
 }
 
 states: {
-  name: "shipped"
-  next: "delivered"
-  next: "return_processing"
+  name: "customer_confirmation"
+  next: "closed_resolved"
+  next: "closed_unrepairable"
 }
 
 states: {
-  name: "delivered"
-  next: "browsing"
-  next: "return_processing"
+  name: "closed_resolved"
 }
 
 states: {
-  name: "return_processing"
-  next: "browsing"
-  next: "return_processing"
-  next: "verify_inventory"
+  name: "closed_unrepairable"
 }
