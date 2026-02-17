@@ -1,6 +1,11 @@
-# gofsm
+# FSM
 
-Go finite state machine generator with compile-time-verifiable transitions.
+Go finite state machine with compile-time-verifiable transitions.
+
+## Features
+
+ - **No runtime surprises** – strong typing and compilation time chechks.
+ - **Easy to change FSM** – add a new state, regenerate FSM and fix compilation errors.
 
 ## Model
 
@@ -8,10 +13,6 @@ Go finite state machine generator with compile-time-verifiable transitions.
 - States and transitions are declared in `protobuf` text format.
 - Transitions are not part of `protobuf` and are provided in `CreateFSM`/`CreateFSMWithState`.
 
-## Features
-
- - **No runtime surptises** – strong typing and compilation time chechks.
- - **Easy to change FSM** – add a new state, regenerate FSM and fix compilation errors.
 
 # Example
 
@@ -32,7 +33,7 @@ states: { name: "close" }
 ## Generate
 
 ```bash
-go run ./cmd/gofsm-gen-fsm -in examples/simple/fsm.textproto -out examples/simple/fsm_gen.go -pkg simple
+go run ./cmd/fsm-gen-fsm -in examples/simple/fsm.textproto -out examples/simple/fsm_gen.go -pkg simple
 ```
 
 Or from the example package:

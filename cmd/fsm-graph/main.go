@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	fsmpb "github.com/brk0v/gofsm/proto/fsm/v1"
+	fsmpb "github.com/brk0v/fsm/proto/fsm/v1"
 	"google.golang.org/protobuf/encoding/prototext"
 )
 

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package fsm.v1;
 
-option go_package = "github.com/brk0v/gofsm/proto;fsmpb";
+option go_package = "github.com/brk0v/fsm/proto;fsmpb";
 
 message Machine {
   string initial_state = 1;
