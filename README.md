@@ -27,7 +27,7 @@ states: { name: "write" next: "close" }
 states: { name: "close" }
 ```
 
-Diagram: [examples/simple/graph.png](./examples/simple/graph.png)
+Diagram: ![examples/simple/graph.png](/examples/simple/graph.png)
 
 
 ## Example Transition Implementation
